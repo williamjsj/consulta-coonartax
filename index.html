@@ -1,1600 +1,1673 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COONARTAX - Trámite Tarjeta de Operación y Pólizas</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --yellow-taxi: #FFC800;
-            --yellow-dark: #E6B200;
-            --black-taxi: #1A1A1A;
-            --gray-bg: #F4F6F8;
-            --white: #FFFFFF;
-            --green-positive: #2E7D32;
-            --red-negative: #C62828;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta Bono Navideño 2026 - COONARTAX LTDA</title>
+  <style>
+    :root {
+      --verde-coonartax: #327631;
+      --verde-oscuro: #1d4b1d;
+      --amarillo-coonartax: #eee421;
+      --dorado: #eab308;
+      --gris-fondo: #f3f4f6;
+      --texto: #1f2937;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
 
-        body {
-            background-color: var(--gray-bg);
-            color: var(--black-taxi);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+    body {
+      background: linear-gradient(180deg, #e8f5e9 0%, var(--gris-fondo) 45%, #fff8e1 100%);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        header {
-            background-color: var(--black-taxi);
-            border-bottom: 5px solid var(--yellow-taxi);
-            color: var(--white);
-            text-align: center;
-            padding: 25px 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
+    header {
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-coonartax));
+      color: #ffffff;
+      border-bottom: 5px solid var(--amarillo-coonartax);
+      padding: 20px 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
 
-        header h1 {
-            font-size: 1.3rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--yellow-taxi);
-            margin-bottom: 5px;
-        }
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-        header p {
-            font-size: 0.9rem;
-            color: #CCC;
-        }
+    .brand-title h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
 
-        .container {
-            max-width: 480px;
-            width: 90%;
-            margin: 30px auto;
-            background: var(--white);
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            border: 1px solid #E0E0E0;
-        }
+    .brand-title p {
+      font-size: 0.85rem;
+      color: #fef08a;
+      margin-top: 2px;
+    }
 
-        .form-group {
-            margin-bottom: 18px;
-        }
+    .acuerdo-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(254, 240, 138, 0.65);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      text-align: right;
+      line-height: 1.35;
+    }
 
-        .form-group label {
-            display: block;
-            font-weight: 700;
-            margin-bottom: 6px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-        }
+    main {
+      max-width: 880px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
 
-        .input-icon {
-            position: relative;
-        }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+      margin-bottom: 20px;
+    }
 
-        .input-icon i {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #666;
-        }
+    .acuerdo-resumen {
+      background: #f9fafb;
+      border-left: 5px solid var(--verde-coonartax);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
 
-        .form-group input {
-            width: 100%;
-            padding: 12px 12px 12px 40px;
-            border: 2px solid #DDD;
-            border-radius: 8px;
-            font-size: 1rem;
-            text-transform: uppercase;
-            transition: border-color 0.3s;
-        }
+    .acuerdo-resumen strong {
+      color: var(--verde-oscuro);
+    }
 
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--yellow-dark);
-        }
+    .search-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
 
-        .btn-submit {
-            width: 100%;
-            background-color: var(--yellow-taxi);
-            color: var(--black-taxi);
-            border: none;
-            padding: 14px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            text-transform: uppercase;
-            transition: background 0.3s, transform 0.1s;
-        }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-        .btn-submit:hover {
-            background-color: var(--yellow-dark);
-        }
+    .search-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      font-size: 1.05rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
 
-        .btn-submit:active {
-            transform: scale(0.98);
-        }
+    .search-row input:focus {
+      border-color: var(--verde-coonartax);
+    }
 
-        #result-card {
-            display: none;
-            margin-top: 25px;
-            border-top: 2px dashed #DDD;
-            padding-top: 20px;
-        }
+    .btn-consultar {
+      background: var(--verde-coonartax);
+      color: #ffffff;
+      border: none;
+      padding: 13px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
 
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid #F0F0F0;
-        }
+    .btn-consultar:hover {
+      background: var(--verde-oscuro);
+    }
 
-        .info-row:last-child {
-            border-bottom: none;
-        }
+    .btn-consultar:active {
+      transform: scale(0.99);
+    }
 
-        .info-label {
-            font-size: 0.9rem;
-            color: #555;
-            font-weight: 600;
-        }
+    .resultado-navidad {
+      display: none;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 26px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 45%, #166534 100%);
+      border: 3px solid var(--dorado);
+      box-shadow: 0 10px 28px rgba(185, 28, 28, 0.25);
+    }
 
-        .info-value {
-            font-size: 1rem;
-            font-weight: 700;
-            text-align: right;
-        }
+    .resultado-navidad::before {
+      content: "❄ 🎄 ✨ 🎁 ❄ 🎄 ✨";
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      font-size: 1.1rem;
+      opacity: 0.88;
+      letter-spacing: 4px;
+    }
 
-        .badge-favor {
-            background-color: #E8F5E9;
-            color: var(--green-positive);
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #A5D6A7;
-            text-align: center;
-            margin-top: 15px;
-        }
+    .badge-navidad {
+      display: inline-block;
+      background: var(--dorado);
+      color: #1f2937;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
 
-        .badge-pagar {
-            background-color: #FFEBEE;
-            color: var(--red-negative);
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #EF9A9A;
-            text-align: center;
-            margin-top: 15px;
-        }
+    .resultado-navidad h2 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+      color: #fef08a;
+    }
 
-        .badge-title {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            font-weight: bold;
-            margin-bottom: 4px;
-        }
+    .monto-bono {
+      font-size: 1.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.22);
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 12px;
+      border: 1px dashed #fef08a;
+      margin: 12px 0 16px;
+    }
 
-        .badge-amount {
-            font-size: 1.4rem;
-            font-weight: 800;
-        }
+    .detalles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
 
-        .error-msg {
-            display: none;
-            background-color: #FFEBEE;
-            color: var(--red-negative);
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            margin-bottom: 15px;
-            text-align: center;
-        }
+    .detalle-item {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
 
-        footer {
-            margin-top: auto;
-            background-color: var(--black-taxi);
-            color: var(--white);
-            text-align: center;
-            padding: 20px;
-            font-size: 0.85rem;
-        }
+    .detalle-item span {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: #fef08a;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
 
-        .btn-whatsapp {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background-color: #25D366;
-            color: white;
-            text-decoration: none;
-            padding: 10px 18px;
-            border-radius: 20px;
-            font-weight: bold;
-            margin-top: 10px;
-            transition: background 0.3s;
-        }
+    .resultado-pendiente {
+      display: none;
+      border-radius: 14px;
+      padding: 22px 24px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 5px solid #d97706;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
 
-        .btn-whatsapp:hover {
-            background-color: #1DA851;
-        }
-    </style>
+    .badge-alerta {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .resultado-pendiente h2 {
+      color: #1f2937;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .resultado-pendiente p {
+      color: #374151;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .motivo-box {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #78350f;
+      margin-bottom: 14px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      transition: background 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .resultado-no-encontrado {
+      display: none;
+      border-radius: 12px;
+      padding: 18px;
+      background: #f9fafb;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: #111827;
+      color: #d1d5db;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <i class="fa-solid fa-taxi" style="font-size: 2rem; color: var(--yellow-taxi); margin-bottom: 8px;"></i>
-        <h1>TRAMITE TARJETA DE OPERACION Y POLIZAS COONARTAX 2026 2027</h1>
-        <p>Consulta de estados de cuenta de asociados</p>
-    </header>
-
-    <div class="container">
-        <div id="error-box" class="error-msg">
-            <i class="fa-solid fa-triangle-exclamation"></i> Placa o Cédula incorrecta. Por favor verifique sus datos.
-        </div>
-
-        <form id="search-form">
-            <div class="form-group">
-                <label for="placa"><i class="fa-solid fa-car"></i> Placa del Vehículo</label>
-                <div class="input-icon">
-                    <i class="fa-solid fa-id-card-clip"></i>
-                    <input type="text" id="placa" placeholder="Ej: SLF784" required>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="cedula"><i class="fa-solid fa-lock"></i> Contraseña (Cédula Propietario)</label>
-                <div class="input-icon">
-                    <i class="fa-solid fa-key"></i>
-                    <input type="password" id="cedula" placeholder="Número de cédula" required>
-                </div>
-            </div>
-
-            <button type="submit" class="btn-submit" id="btn-submit">
-                <i class="fa-solid fa-magnifying-glass"></i> Consultar Estado
-            </button>
-        </form>
-
-        <div id="result-card">
-            <div class="info-row">
-                <span class="info-label">Asociado:</span>
-                <span class="info-value" id="res-nombre">-</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Placa:</span>
-                <span class="info-value" id="res-placa">-</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Número de Orden:</span>
-                <span class="info-value" id="res-orden">-</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Excedentes 2025:</span>
-                <span class="info-value" id="res-excedentes">$0</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Total Abonado:</span>
-                <span class="info-value" id="res-abonado">$0</span>
-            </div>
-
-            <div id="status-badge" class="badge-pagar">
-                <div class="badge-title" id="badge-title">SALDO A PAGAR</div>
-                <div class="badge-amount" id="res-saldo">$0</div>
-            </div>
-        </div>
+  <header>
+    <div class="header-inner">
+      <div class="brand-title">
+        <h1>COOPERATIVA NARIÑENSE DE TAXISTAS LTDA.</h1>
+        <p>NIT 891.200.539-9 • Vigilado SuperTransporte</p>
+      </div>
+      <div class="acuerdo-pill">
+        <div><strong>ACUERDO No. 003</strong></div>
+        <div>4 de diciembre de 2026</div>
+        <div>Incentivo Navideño 2026</div>
+      </div>
     </div>
+  </header>
 
-    <footer>
-        <p>¿Tienes alguna duda o reclamo?</p>
-        <a href="https://wa.me/573215999097?text=Hola,%20tengo%20una%20consulta%20sobre%20el%20tramite%20de%20tarjeta%20de%20operacion%20y%20polizas" class="btn-whatsapp" target="_blank">
-            <i class="fa-brands fa-whatsapp"></i> Contactar al Tesorero (321 599 9097)
-        </a>
-    </footer>
+  <main>
+    <section class="card">
+      <div class="acuerdo-resumen">
+        <strong>Acuerdo No. 003 (4 de diciembre de 2026):</strong> Incentivo navideño de <strong>$100.000</strong> para asociados hábiles (afiliados hasta el 31 de diciembre de 2025, al día en obligaciones económicas hasta el 30 de noviembre de 2026 y con curso de cooperativismo). Redención del <strong>21 de diciembre de 2026 al 31 de enero de 2027</strong> en <strong>Alkosto Parque Bolívar</strong> y <strong>Macro Económico Sede Lorenzo</strong> (cédula original). Plazo para ponerse al día: hasta el <strong>18 de diciembre de 2026</strong>.
+      </div>
 
-    <script>
-        const baseDeDatos = [
+      <div class="search-box">
+        <label for="cedulaInput">Consulta el estado de tu Bono Navideño por número de cédula:</label>
+        <div class="search-row">
+          <input
+            type="text"
+            id="cedulaInput"
+            placeholder="Digite su número de cédula"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+          <button class="btn-consultar" onclick="consultarCedula()">Consultar Estado</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardNavidad" class="resultado-navidad">
+      <span class="badge-navidad">🎄 ¡Tienes Derecho al Bono Navideño!</span>
+      <h2 id="navNombre">Nombre del Asociado</h2>
+      <p id="navCedula">C.C. —</p>
+      <div class="monto-bono">Bono: $100.000</div>
+
+      <div class="detalles-grid">
+        <div class="detalle-item">
+          <span>Fechas de Redención</span>
+          21 de diciembre de 2026 al 31 de enero de 2027 (si no se redime en este plazo, se pierde el derecho).
+        </div>
+        <div class="detalle-item">
+          <span>Almacenes Autorizados</span>
+          Alkosto Parque Bolívar y Macro Económico Sede Lorenzo.
+        </div>
+        <div class="detalle-item">
+          <span>Requisitos al Redimir</span>
+          Presentar cédula de ciudadanía original; se redime por el valor total sin redenciones parciales.
+        </div>
+      </div>
+    </section>
+
+    <section id="cardPendiente" class="resultado-pendiente">
+      <span class="badge-alerta">Pendiente por Ponerse al Día</span>
+      <h2 id="penNombre">Nombre del Asociado</h2>
+      <p id="penCedula" style="font-weight:700; color:#4b5563;">C.C. —</p>
+      <div id="penMotivoBox" class="motivo-box" style="display:none;"></div>
+      <p id="penMensaje">
+        Actualmente no figuras habilitado para redimir el bono navideño conforme al Acuerdo No. 003.
+        Recuerda que tienes plazo hasta el <strong>18 de diciembre de 2026</strong> para ponerte al día y comunicarte con Tesorería.
+      </p>
+      <a id="btnWhatsApp" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+        💬 Contactar a Tesorería por WhatsApp (321 599 9097)
+      </a>
+    </section>
+
+    <section id="cardNoEncontrado" class="resultado-no-encontrado">
+      No se encontró ningún registro con ese número de cédula. Verifica el número o comunícate con Tesorería al WhatsApp <strong>321 599 9097</strong>.
+    </section>
+  </main>
+
+  <footer>
+    <strong>COONARTAX LTDA</strong> • Calle 2a. No. 33-10 Avda. Panamericana, San Juan de Pasto • Tel: (602) 7364444 / Cel: 310 6841557 • WhatsApp Tesorería: 321 599 9097 • www.coonartax.com
+  </footer>
+
+  <script>
+    // Edita o reemplaza manualmente los registros aquí con el formato:
+    // { "TERCERO;NOMBRE;ESTADO": "CEDULA;NOMBRE;ESTADO" }
+    const BASE_ASOCIADOS = [
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30737192;Gomez Delgado Amelia;SDN294;2562;$ 4.786;0;$ 707.714"
+        "TERCERO;NOMBRE;ESTADO": "12973914;ACOSTA LUNA HERMES ALFREDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12988440;Obando Yañez Mario Martin ;SDP002;2124;0;0;$ 616.300"
+        "TERCERO;NOMBRE;ESTADO": "79950146;ALVEAR ACOSTA NILSEN ARLEY;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085278708;Cortes Lagos Emilcen Yalila;SLF894;1854;145084;0;$ 567.416"
+        "TERCERO;NOMBRE;ESTADO": "87247590;ALVEAR REBOLLEDO IVAN RODRIGO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085295491;Cordoba Muñoz Fernando ;GIM327;2879;$ 0;200000;$ 512.500"
+        "TERCERO;NOMBRE;ESTADO": "59815395;ALVEAR ROSERO NEIBY ALEXY;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1081274591;Trujillo Yandar Joan Esteban ;GIM939;2542;28552;$ 600.000;$ 83.948"
+        "TERCERO;NOMBRE;ESTADO": "87067681;ANAMA JOJOA JOHAN FREDY;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12980226;Moran Eraso Peregrino Rafael ;SVR876;1574;0;$ 0;$ 616.300"
+        "TERCERO;NOMBRE;ESTADO": "13073164;ARGOTY SANCHEZ NELSON ULPIANO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1131084084;Delgado Narvaez Julian Andres ;SVR205;1379;$ 0;$ 200.000;$ 512.500"
+        "TERCERO;NOMBRE;ESTADO": "27234110;ARTEAGA DE BASANTE MARTA ELVIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27072130;Cabrera De Ramirez  Irma María ;SJP520;2466;$ 14.395;$ 200.000;$ 498.105"
+        "TERCERO;NOMBRE;ESTADO": "5306261;ASCUNTAR IGUA JOSE LIBARDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12979436;Madroñero Ibarra Jose Antonio;SLE253;2579;$ 40.208;$ 200.000;$ 472.292"
+        "TERCERO;NOMBRE;ESTADO": "27373892;ASCUNTAR MARIA DEL TRANSITO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085269337;Castro Pazos Edison Harold;SVQ656;1289;$ 51.870;$ 200.000;$ 460.630"
+        "TERCERO;NOMBRE;ESTADO": "41742342;BARAHONA GUERRERO MARIA LADIS MARLENE;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30721253;Lopez Carmen Mariela ;SDO220;2535;$ 0;$ 400.000;$ 312.500"
+        "TERCERO;NOMBRE;ESTADO": "59828004;BASANTE ERAZO SONIA MILENA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1086016126;Cabrera Enriquez Ever Danilo ;SVP459;1924;0;$ 400.000;$ 312.500"
+        "TERCERO;NOMBRE;ESTADO": "59832682;BASANTE RECALDE GENITH;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1004572712;Acosta Zambrano Ludivia Maricela ;SLE225;0902;9309;$ 400.000;$ 303.191"
+        "TERCERO;NOMBRE;ESTADO": "5256676;BASTIDAS BASTIDAS OLMEDO QUERUBIN;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12979894;Casanova Herrera Jose Antonio;SVQ083;0409;14970;$ 400.000;$ 297.530"
+        "TERCERO;NOMBRE;ESTADO": "98360399;BASTIDAS HERNANDEZ JESUS BERTULFO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30721970;Ortega Pantoja Nelly Angela;SMM042;2030;15766;$ 400.000;$ 296.734"
+        "TERCERO;NOMBRE;ESTADO": "27433891;BASTIDAS SANCHEZ MARY ESPERANZA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1089846165;Toro Rodriguez Jesus Alberto;SLF558;0042;$ 36.435;$ 400.000;$ 276.065"
+        "TERCERO;NOMBRE;ESTADO": "27374372;BENAVIDES ARIAS DORIS ROSARIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27203793;Cabrera Maria Luz Mila;SDO369;1957;$ 36.566;$ 400.000;$ 275.934"
+        "TERCERO;NOMBRE;ESTADO": "98380542;BENAVIDES PANTOJA LUIS OMAR;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5309981;Villarreal Guerra Amancio Heraldo ;SVQ448;2663;$ 41.901;$ 400.000;$ 270.599"
+        "TERCERO;NOMBRE;ESTADO": "30736184;BENAVIDES PAZ MIRIAM ALICIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1004134853;Burbano Riascos Lisbet Sofia;GIM492;1852;$ 43.105;$ 400.000;$ 269.395"
+        "TERCERO;NOMBRE;ESTADO": "5263576;BERNAL PANTOJA LUIS EDUARDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1094909109;Barrero Urueña Leidy Johanna;GIL946;3008;$ 0;$ 445.000;$ 267.500"
+        "TERCERO;NOMBRE;ESTADO": "36751918;BETANCOURT MORENO ANA PAOLA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98389434;Rosero Bacca Bairon Ricardo;SVR240;1487;$ 50.252;$ 400.000;$ 262.248"
+        "TERCERO;NOMBRE;ESTADO": "30741782;BOLAÑOS ORTIZ EDIS ZENAIDA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5208977;Matabanchoy Pejendino Nilson Armando;SVQ489;1416;$ 50.563;$ 400.000;$ 261.937"
+        "TERCERO;NOMBRE;ESTADO": "27077418;BOTINA CRIOLLO MARIA DEL SOCORRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085345877;Mora Lopez Angela Gabriela ;SDO284;1786;$ 51.271;$ 400.000;$ 261.229"
+        "TERCERO;NOMBRE;ESTADO": "30712814;BOTINA JOJOA OLGA GLADYS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27433891;Bastidas Sanchez Mary Esperanza ;SMM489;0142;$ 72.012;$ 400.000;$ 240.488"
+        "TERCERO;NOMBRE;ESTADO": "5204341;BOTINA LOPEZ JOSE ARMANDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13009864;Arias Edgar Fernando;SVQ507;0135;87779;$ 400.000;$ 224.721"
+        "TERCERO;NOMBRE;ESTADO": "37088197;BURBANO GAMBOA YURANI VIVIANA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87570673;Navarro Bastidas Alfonso Hipolito ;SLE409;0180;$ 87.791;$ 400.000;$ 224.709"
+        "TERCERO;NOMBRE;ESTADO": "87065313;BURBANO SANTACRUZ JAIRO ALEXANDER;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59824339;Tepud Sandra Marilu;SVR796;2839;$ 100.911;$ 400.000;$ 211.589"
+        "TERCERO;NOMBRE;ESTADO": "27469435;BURGOS CHACHINOY AMABLE CORDULA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1080041491;Estrada Tobar Jazmin Alejandra;SMM450;1328;$ 107.069;$ 400.000;$ 205.431"
+        "TERCERO;NOMBRE;ESTADO": "12953975;BURGOS NOGUERA LIBARDO RAUL;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87247590;Alvear  Rebolledo Ivan Rodrigo;SVS121;2628;$ 110.610;$ 401.900;$ 199.990"
+        "TERCERO;NOMBRE;ESTADO": "27203793;CABRERA ERAZO MARIA LUZ MILA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "6770759;Tenganan Tulio José Luis;SLE349;2570;$ 130.972;$ 400.000;$ 181.528"
+        "TERCERO;NOMBRE;ESTADO": "12989490;CABRERA PANTOJA BENIGNO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085274443;Sarasty Almeida Saira Alexandra ;GIN149;2804;$ 134.089;$ 400.000;$ 178.411"
+        "TERCERO;NOMBRE;ESTADO": "98386489;CABRERA PANTOJA CARLOS JAVIER;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1087007098;Cabrera Chaucanes Wilson Javier ;GIM707;1351;$ 161.855;$ 400.000;$ 150.645"
+        "TERCERO;NOMBRE;ESTADO": "98390651;CABRERA PANTOJA IGNACIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5207523;Calderon Dejoy Jairo Alirio;GIM909;1425;$ 176.973;$ 400.000;$ 135.527"
+        "TERCERO;NOMBRE;ESTADO": "36995355;CAGUAZANGO ROSALES CLARA HELENA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27076319;Caicedo Ortiz Bertha Dolores;SVQ213;1258;$ 179.444;$ 400.000;$ 133.056"
+        "TERCERO;NOMBRE;ESTADO": "5204170;CANTUCA NUPAN EVELIO SAUL;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12997153;Buchely Burgos William Alberto;SVQ092;1490;194010;$ 400.000;$ 118.490"
+        "TERCERO;NOMBRE;ESTADO": "12996006;CANTUCA NUPAN MEDARDO FELICIANO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98371444;Pantoja Rosero William Alexander ;GIM546;0097;$ 0;$ 600.000;$ 112.500"
+        "TERCERO;NOMBRE;ESTADO": "13016211;CARDENAS GONZALEZ GERMAN AUGUSTO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1088733010;Bastidas Bernal Amanda Rocio ;SJP688;1409;$ 0;$ 600.000;$ 112.500"
+        "TERCERO;NOMBRE;ESTADO": "36990808;CARDENAS PAREDES ELGA NOHEMI DEL CARMEN;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27234468;Melo De Benavides Gloria Concepcion ;SLF829;0181;$ 0;$ 600.000;$ 112.500"
+        "TERCERO;NOMBRE;ESTADO": "1004192040;CARVAJAL BURBANO LEIDY DIANA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36758886;Lopez Rivera Carolina Andrea;SVQ940;2373;$ 0;$ 600.000;$ 112.500"
+        "TERCERO;NOMBRE;ESTADO": "12979894;CASANOVA HERRERA JOSE ANTONIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59823162;\"\tPrado Cruz Mery Betty \";SVR357;1338;$ 0;$ 600.000;$ 112.500"
+        "TERCERO;NOMBRE;ESTADO": "13068699;CASANOVA MENESES MARIO ELVAR;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1131084306;Ortega Moncayo Cristian Herney ;SVR453;1287;$ 0;$ 600.000;$ 112.500"
+        "TERCERO;NOMBRE;ESTADO": "12979080;CASTRO MARTINEZ JESUS ALEJANDRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36754065;Torres Sinzajoa Miriam Adriana ;SVR532;2852;$ 0;$ 600.000;$ 112.500"
+        "TERCERO;NOMBRE;ESTADO": "30741129;CEBALLOS FUELTALA SHIRLEY PATRICIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98387730;Muñoz Oliva Jorge Danilo ;SMM408;1335;$ 200.345;$ 400.000;$ 112.155"
+        "TERCERO;NOMBRE;ESTADO": "1085259231;CEBALLOS MARIA DELIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085247781;Matabanchoy Botina Fernando;SDO447;2193;$ 663;$ 600.000;$ 111.837"
+        "TERCERO;NOMBRE;ESTADO": "37081563;CHACHINOY CADENA MAGDA BEATRIZ;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085300438;Lopez Agreda Maidin Yoliet;SVR547;1264;$ 202.553;$ 400.000;$ 109.947"
+        "TERCERO;NOMBRE;ESTADO": "27380839;CHACON CHAMORRO LIGIA CECILIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1089847352;Lagos Tovar Dany  Norberto;SLF106;2677;$ 7.421;$ 600.000;$ 105.079"
+        "TERCERO;NOMBRE;ESTADO": "37088342;CHALAPUD MIER JULIANA ANDREA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1131084678;Delgado Portilla Cristian David;SVS356;3028;10111;$ 600.000;$ 102.389"
+        "TERCERO;NOMBRE;ESTADO": "98396704;CHALAPUT MIER PABLO MARTIN;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30707578;Obando Yolanda ;SDP203;1245;11141;$ 600.000;$ 101.359"
+        "TERCERO;NOMBRE;ESTADO": "12975524;CHAMORRO ORTEGA CARLOS VICENTE;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5204341;Botina Lopez Jose Armando ;SVS290;1290;214079;$ 400.000;$ 98.421"
+        "TERCERO;NOMBRE;ESTADO": "12996990;CHAMORRO PALACIOS HENRY JAMES;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1086362834;Criollo Legarda Carlos Andres ;SVR962;2682;216812;$ 400.000;$ 95.688"
+        "TERCERO;NOMBRE;ESTADO": "98388769;CHAVES JARAMILLO JARBEY EDUARDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98399389;Narvaez Arteaga Sandro Jaime;GIM361;0395;18305;$ 600.000;$ 94.195"
+        "TERCERO;NOMBRE;ESTADO": "1085252100;CORAL BRAVO MANUEL ALEJANDRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12747327;Herrera Ascuntar Victor Fernando;SMM306;2684;23360;$ 600.000;$ 89.140"
+        "TERCERO;NOMBRE;ESTADO": "59827021;CORDOBA MUÑOZ EDILMA SOCORRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59819767;Coral Moreno Isabel Del Rosario;SVR800;0035;228245;$ 400.000;$ 84.255"
+        "TERCERO;NOMBRE;ESTADO": "1010115833;CORDOBA ORTEGA DAVID SEBASTIAN;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27067135;Pastas De Rodriguez Maria Josefina;SVR853;1594;28597;$ 600.000;$ 83.903"
+        "TERCERO;NOMBRE;ESTADO": "12967584;CRIOLLO CASAMACHIN NICANOR;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "41116590;Ipiales Melo Luz Angélica;GIM027;2008;228897;$ 400.000;$ 83.603"
+        "TERCERO;NOMBRE;ESTADO": "27090972;CRIOLLO PORTILLO SANDRA PATRICIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30709253;Garcia Mariel Del Socorro ;SVQ773;1355;230657;$ 400.000;$ 81.843"
+        "TERCERO;NOMBRE;ESTADO": "40075504;CUMBE PARRA ANEDT;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085247226;Narvaez Botina Esteban Barney ;SMM309;0149;33356;$ 600.000;$ 79.144"
+        "TERCERO;NOMBRE;ESTADO": "5353570;DE LA CRUZ VILLOTA OMAR;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12994619;Cruz Erazo Miguel Eduardo;SVR965;2559;236261;$ 400.000;$ 76.239"
+        "TERCERO;NOMBRE;ESTADO": "30740167;DELGADO CALVACHE LUZ DOLORES;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1233189681;Cifuentes Guzman Cristhian Ivan;SMM454;1336;236579;$ 400.000;$ 75.921"
+        "TERCERO;NOMBRE;ESTADO": "1085254800;DELGADO CRIOLLO JUAN CARLOS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30724802;Moncayo De Velasco Maria Esperanza Del Rocio ;GIM897;2676;239472;$ 400.000;$ 73.028"
+        "TERCERO;NOMBRE;ESTADO": "27231898;DELGADO INGA ROSA ELVIRA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98195235;Rosero Erazo Nelson Hernan;SVP608;2564;44140;$ 600.000;$ 68.360"
+        "TERCERO;NOMBRE;ESTADO": "87572034;DELGADO MARTINEZ RAMIRO EMILIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5249715;Zamora Mena Libardo Calixto;SVP659;1968;446253;$ 200.000;$ 66.247"
+        "TERCERO;NOMBRE;ESTADO": "41106112;DELGADO NANCY DEL SOCORRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1081274651;Quenguan Ceron Angie Lizeth ;SVS367;0641;46875;$ 600.000;$ 65.625"
+        "TERCERO;NOMBRE;ESTADO": "5344870;DIAZ ESCOBAR WILSON EMIRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27374372;Benavides Arias Doris Rosario;SVR977;1304;47748;$ 600.000;$ 64.752"
+        "TERCERO;NOMBRE;ESTADO": "30717769;DIAZ NARVAEZ GLORIA DE JESUS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27078484;Portillo De Santacruz Maria Bertha ;SVR501;0882;$ 49.060;$ 600.000;$ 63.440"
+        "TERCERO;NOMBRE;ESTADO": "12968737;DIAZ NARVAEZ HUGO ELISEO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12958958;Ponce De Los Rios José;SVR630;1382;$ 52.892;$ 600.000;$ 59.608"
+        "TERCERO;NOMBRE;ESTADO": "27155626;ECHEVERRIA PANTOJA IMELDA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085347090;Portilla Jimenez Diana Camila ;SVS312;2374;$ 53.614;$ 600.000;$ 58.886"
+        "TERCERO;NOMBRE;ESTADO": "1131084979;ENRIQUEZ GOMEZ HERNAN FERNEY;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12996279;Eraso Matabanchoy Jose Erlinto;SMM043;0238;$ 55.033;$ 600.000;$ 57.467"
+        "TERCERO;NOMBRE;ESTADO": "98385701;ENRIQUEZ LOPEZ IGNACIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085293223;Velez Mejia Yuliana Marcela ;GIM306;2371;$ 57.499;$ 600.000;$ 55.001"
+        "TERCERO;NOMBRE;ESTADO": "98389311;ERAZO PANTOJA NELSON FERNANDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1233193736;Lopez Santacruz Andres Felipe ;GIN165;0864;$ 73.652;$ 600.000;$ 38.848"
+        "TERCERO;NOMBRE;ESTADO": "12749893;ESCOBAR CORAL HECTOR ANDRES;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59176570;Timana Lopez Dalis Del Socorro;GIM349;2278;$ 80.197;$ 600.000;$ 32.303"
+        "TERCERO;NOMBRE;ESTADO": "59830680;FAJARDO BOLAÑOS SONIA JANETH;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12968630;Estrada Narvaez Lucio Marino;SVQ586;0230;$ 296.263;$ 400.000;$ 16.237"
+        "TERCERO;NOMBRE;ESTADO": "5208554;FAJARDO SUAREZ DEYBY ROYER;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13068699;Casanova Menese Mario Elvar;GIM976;1811;$ 30.935;$ 671.600;$ 9.965"
+        "TERCERO;NOMBRE;ESTADO": "87070214;FAJARDO SUAREZ MARVIN FERNANDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98377859;Quiñones Males Servio Aldemar ;SMM292;0464;$ 77.840;$ 626.000;$ 8.660"
+        "TERCERO;NOMBRE;ESTADO": "12961699;FLOREZ PORTILLO HENRY EDMUNDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59813210;Florez Benavides Blanca Ines ;SJP138;2303;$ 24.574;$ 687.000;$ 926"
+        "TERCERO;NOMBRE;ESTADO": "12997225;FOLLECO REYES JAIME ORLANDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27235338;Ordoñes Bastidas Anita Bernarda Del Carmen;SVP846;2900;$ 54.781;$ 657.000;$ 719"
+        "TERCERO;NOMBRE;ESTADO": "30722188;GARCIA MARIA DEL PILAR;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1086364061;Rivera Solarte Mario Andres ;SVR426;1929;$ 35.718;$ 676.500;$ 282"
+        "TERCERO;NOMBRE;ESTADO": "98215350;GARCIA SALAS BERNARDO ALVEYRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085255866;Cordoba Quintero Guido Andres  ;GIN114;1332;$ 205.880;$ 506.620;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30705451;GARRETA DE RAMOS MARIA EUGENIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1004342951;Rosero Ceballos Angie Lorena ;GIM888;2231;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98332600;GOMEZ LOPEZ IGNACIO ADOLFO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98389311;Erazo Pantoja Nelson Fernando;SLF961;0311;$ 28.217;$ 684.283;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98397594;GONZALEZ SANCHEZ HECTOR JIMMY;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13070045;Salazar Guerrero Jony Rolando;SVP487;0591;$ 69.280;$ 643.220;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27224137;GOYES MARIA ANGELICA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30742368;Jurado Salazar Ayda Mercedes;SVS085;1525;$ 91.063;$ 621.437;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "36950669;GUACALES SALAZAR DARY YANETH;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30741837;Zambrano Mier Ana Lucia ;SVR139;0154;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1007281927;GUARNICA GOMEZ LORENA ELIZABETH;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "6218153;Vargas Zamora Marco Aurelio;SVR718;2104;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30710301;GUERRERO DE LINARES NOHEMY SILVIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59833758;Ramos Garreta Yelene Cecilia;SMM429;2027;$ 59.788;$ 652.712;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "9920530;GUERRERO RIVADENEIRA GILDARDO CLARENCIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30705451;Garreta De Ramos Maria Eugenia;SVQ804;0351;$ 99.593;$ 612.907;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12995929;GUERRERO RODRIGUEZ OMAR AUGUSTO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98360399;Bastidas Hernandez Jesus Bertulfo ;SDP598;1251;$ 379.175;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12963402;GUEVARA CRIOLLO PEDRO CARLOS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12957846;Jurado Muñoz Jairo Leon;SVP405;2040;$ 391.861;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98215247;HERNANDEZ HERNANDEZ HUGO CELSO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1087673059;Escobar Escobar Marvin Fernando ;SVR909;1331;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30706255;HIDALGO ARTEAGA BERTHA IRENE;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085253835;Martinez Ortega Ivan Dario;GIM475;0807;$ 49.215;$ 663.285;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12959416;INSUASTY GARCIA GUILLERMO RODRIGO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1004564189;Chavez Florez Angela Catalina ;SMM502;0258;$ 61.394;$ 651.106;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12961643;JAMONDINO MENESES CARLOS HUMBERTO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12752047;\"\tOñate Garcia Raul Alveiro \";SVR960;1031;$ 0;$ 616.300;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1018463508;JIMENEZ CHACON LINA MARIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1193265984;Muñoz Ortega Linny Yibeth ;SVS062;2637;$ 104.321;$ 608.179;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "87063032;JIMENEZ LOPEZ JOSE ALFREDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1061088451;Muñoz Ortega Jessica Andrea;GIM026;1454;$ 119.336;$ 593.164;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12985678;JOJOA DELGADO JOSE OLEGARIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98135603;Guerrero Enriquez Jesus Enimer                                                                                                                                  ;GIM513;1307;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12993771;JOJOA JOSA PEDRO PABLO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5248511;David Martinez Mesias ;SDO709;1846;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "36757223;JOSA BURBANO MARY PASTORA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12952866;Cabrera España Laureano Lisandro;SLF738;0319;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12957846;JURADO MUÑOZ JAIRO LEON;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98392809;Lopez Paz Carlos Eduardo ;SMM376;1174;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27234528;LAGOS DE MORA LIRIA FANNY;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "34601627;Eraso Nohora Janeth ;SVP836;1303;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5262499;LAGOS JOSE FIDENCIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87531847;Lopez Portilla River Hermes;GIM100;1292;$ 6.868;$ 705.632;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27231923;LARA BENAVIDES BETTY GRACIELA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30738641;Rosero Felicitas Rocio;GIM901;2021;$ 41.303;$ 671.197;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "13071742;LARRAÑAGA MORA GERMAN IGNACIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36954867;Imbajoa Chachinoy Nancy Rocio;SDO422;2610;$ 59.182;$ 653.318;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27287384;LEGARDA LEGARDA YANIRA MARIELA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1844748;Vallejos Pantoja Jesus Gerardo;SDO789;0738;$ 72.855;$ 639.645;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98390936;LOPEZ BOTINA SEGUNDO JULIAN;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085268900;Maya Ascuntar Maria Fernanda;SDN243;0063;$ 88.146;$ 624.354;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12960893;LOPEZ CHAMORRO JULIO CESAR;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1233195554;Portillo Iguad Monica Alexandra ;SDO453;2517;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30743592;LOPEZ IGUA YOLANDA DEL SOCORRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98399987;Mora Getial Frank Javier ;SDP086;2364;$ 112.500;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "59824535;LOPEZ PAREDES MARIA DEL CARMEN;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1193470411;Santander Males Jeisson Danilo ;SLE459;2710;$ 112.500;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "87532899;LOPEZ PORTILLA JOSE HERNEY;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36265105;Bermeo Bermeo Mireya;SVQ514;1900;$ 7.409;$ 705.091;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "59818757;LOPEZ SANCHEZ DEISY ADRIANA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27455263;Solarte Muñoz Maria Ernestina;GIM558;1980;$ 46.317;$ 666.183;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1024469377;LOZANO RUIZ EDISON ANDRES;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27253523;Getial Benavides Nancy Patricia;SLE258;2223;$ 48.224;$ 664.276;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98397097;LUNA HIDROBO JOHN MIGUEL;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12754494;Revelo Bravo Luis Armando;GIL939;2486;$ 249.148;$ 463.352;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30718914;MARTINEZ DE TIMARAN LINA SOFIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30716226;Cordoba Maria Elvia;GIL993;0237;$ 66.582;$ 645.918;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98390692;MARTINEZ MUÑOZ BAIRO ALONSO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12979743;Chachinoy Burbano Luis Orlando;GIM191;2093;$ 83.567;$ 628.933;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085253835;MARTINEZ ORTEGA IVAN DARIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5353570;De La Cruz Villota Omar;SVS266;1273;$ 99.191;$ 613.309;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085247781;MATABANCHOY BOTINA FERNANDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98386489;Cabrera Pantoja Carlos Javier;SVP562;0989;$ 18.791;$ 693.709;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "37081231;MATABANCHOY MOSQUERA LEIDY JOHANA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1080691042;Rizo Tobar Yeimy Madeleine;SDN910;2018;$ 3.493;$ 709.007;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12962389;MAYA LUIS ANTONIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27173500;Mimalchi Cadena Carmela Rovira;GIM028;2880;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1010113298;MELO PORTILLA ALISSON ALEJANDRA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36993279;Benavides Cabrera Dolores Margarita;GIM123;0188;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27108246;MESSA REVELO ALICIA DEL SOCORRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27079632;Yela Bolaños Mirna Leonor;GIM314;2929;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12976794;MEZA GORDILLO JORGE FELIX;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98400040;Villota Meza Jorge Luis;GIM372;2618;$ 32.400;$ 680.100;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27173500;MIMALCHI CADENA CARMELA ROVIRA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12994570;Mejia Ortega Pedro Alvaro ;GIM444;0348;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5262461;MIRAMA ANDRADE FRANCISCO JAVIER;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1010113298;Melo Portilla Alisson Alejandra;GIM508;0015;$ 78.231;$ 634.269;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12990571;MONTENEGRO MAFLA RAMIRO FILADELFO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30707457;Torres Carmen Luz;GIM605;2690;$ 46.148;$ 666.352;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "59821650;MONTENEGRO MERA LILIANA DEL ROSARIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12957231;Toro Moises Erasmo;GIM635;1305;$ 293.624;$ 418.876;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98387986;MORA GETIAL JUAN CARLOS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12967584;Criollo Casamachin Nicanor;GIM766;0722;$ 162.394;$ 550.106;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1089846476;MORA ROSERO DIEGO OMIDIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1193098462;Santander Estrada Diego Fernando ;GIM900;1358;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1019141794;MORENO LOPEZ LUIS CARLOS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12989742;Pabon Hidalgo Jorge Arturo;GIM973;2127;$ 45.734;$ 666.766;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98381977;MUÑOZ BARBA JAVIER NOLBERTO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27203694;Rosero Cordoba Nelly Stella;GIN017;2377;73219;$ 639.281;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "36952453;MUÑOZ QUIROGA GLORIA MILENA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5252257;Romero Chavez Luis Eduardo;GIN073;1339;30076;$ 682.424;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "87065122;MUÑOZ ROSERO DIEGO FERNANDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27433891;Bastidas Sanchez Mary Esperanza ;GIN303;1438;0;$ 0;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085247226;NARVAEZ BOTINA ESTEBAN BARNEY;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98325089;Quintero Franco Gerinaldo;SDM415;1357;$ 422;$ 712.078;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12968695;NARVAEZ GOMEZ BERNARDO ELISEO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12993059;Checa Rosero Luis Eduardo;SDN668;1728;81913;$ 630.587;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "59652257;NOGUERA SOLARTE CERES MARGARITA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12995338;Coral Montenegro Carlos Eliecer;SDN705;2840;$ 52.369;$ 660.131;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "14993350;ONOFRE ARMERO DEIRO BAUDILIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98381977;Muñoz Barba Javier Nolberto ;SDO881;2117;$ 48.583;$ 663.917;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27235338;ORDOÑEZ BASTIDAS ANITA BERNARDA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27068413;Escobar De Narvaez Ligia Elisa;SDP088;2164;$ 72.165;$ 640.335;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12973854;OREJUELA BOLAÑOS VICTOR HUGO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "37004647;Yandun Jetial Bellamira;SDP782;1544;$ 37.660;$ 674.840;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085291209;ORTEGA ERASO SILENE FERNANDA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12968737;Diaz Narvaez Hugo Eliseo;SJP230;0335;69250;$ 643.250;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12969268;ORTEGA ESPAÑA DIOGENES CICERON;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30741011;Chachinoy Criollo Ana Isabel;SJP473;2723;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98397483;ORTEGA ISACAZ DARIO RUPERTO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "41106112;Delgado Nancy Socorro;SJP812;2391;$ 66.091;$ 646.409;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30721970;ORTEGA PANTOJA NELLY ANGELA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30710301;Guerrero De Linares Nohemy Silvia;SLF011;2172;$ 56.460;$ 656.040;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085247069;ORTIZ SACRO MAURICIO ALEJANDRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27302977;Arteaga Escobar Lucy Magdalena;SLF563;2828;3759;708741;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1087413597;OVIEDO MAYA DIEGO BRAULIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59313045;Rosero Chaña Maria Veronica ;SLF570;0108;$ 23.624;$ 688.876;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12989742;PABON HIDALGO JORGE ARTURO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12957294;Salazar Hernando;SLF705;0915;$ 1.960;$ 710.540;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085284664;PANTOJA ERAZO JOHNLER FABIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30705333;Chicaiza Chicaiza Rosa Nhory Stella;SLF784;0897;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12745378;PANTOJA GUSTIN HERNANDO ARTURO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12749893;Escobar Coral Hector Andres;SMM016;1577;$ 105.946;$ 606.554;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5208205;PARRA FAJARDO JOSE JESUS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "14318741;Pantoja Bastidas Jesus Yerovi;SMM107;2482;$ 279.133;$ 433.367;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1233189491;PEJENDINO MONTENEGRO JIMMY DANILO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085337585;Cordoba Gallardo Maria Alexandra;SMM121;2408;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085333723;PIANDA MAYA HAROLD YAMIT;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36757223;Josa Burbano Mary Pastora;SMM171;0396;$ 2.774;$ 709.726;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12958958;PONCE DE LOS RIOS JOSE HERNANDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12993771;Jojoa Josa Pedro Pablo;SMM228;1491;246067;$ 466.433;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98399089;PORTILLA ARMERO FABIO ERNESTO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13073164;Argoty Sanchez Nelson Ulpiano;SVP475;1481;$ 23.055;$ 689.445;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085347090;PORTILLA JIMENEZ DIANA CAMILA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085296410;Mora Villota Cristian Eduardo;SVP557;2718;$ 7.409;$ 705.091;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27089811;PORTILLO MONTENEGRO SANDRA PATRICIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27354175;Aura Alicia Basante Portilla;SVP593;2026;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12971481;POTOSI VALLEJOS LUIS ANTONIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98387748;Trejo Diaz Nestor Enrique ;SVP696;2696;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1081274651;QUENGUAN CERON ANGIE LIZETH;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87303580;Soberon Cordoba Jaime Elieser ;SVP984;2569;$ 6.167;$ 706.333;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "59833758;RAMOS GARRETA YELENE CECILIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30718914;Martinez De Timaran Lina Sofia ;SVP986;0858;58189;$ 654.311;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12956381;RAMOS GUERRERO LUIS HOMERO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "37088197;Burbano Gamboa Yurani Viviana ;SVQ006;0207;$ 24.600;$ 687.900;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "59176784;RIAÑO DELGADO LIDA MARIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98325367;Quintero Espinoza Enrique Antonio  ;SVQ186;1565;$ 40.747;$ 671.753;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12984777;RIVERA PABON JORGE GUILLERMO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27203822;Rosero Cordoba Flor De Maria;SVQ386;1389;14936;$ 697.564;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1080691042;RIZO TOBAR YEIMY MADELEINE;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "79724257;Jojoa Jojoa Leonel Fernando;SVQ423;1298;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12988556;RODRIGUEZ YELA GUILLERMO RAMIRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36995355;Caguazango Rosales Clara Helena;SVQ588;1088;$ 233.534;$ 478.966;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98389434;ROSERO BACCA BAIRON RICARDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12991682;Solarte Basante Victor Navio ;SVQ596;1564;$ 3.833;$ 708.667;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1004342951;ROSERO CEBALLOS ANGIE LORENA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5344870;Diaz Escobar Wilson Emiro ;SVQ667;1429;$ 240.250;$ 472.250;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27203822;ROSERO CORDOBA FLOR MARIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30707457;Torres Carmen Luz;SVQ761;1442;46148;$ 666.352;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30738641;ROSERO FELICITAS ROCIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085267608;Pantoja Bastidas Roberth Dario ;SVQ785;1237;0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30741227;ROSERO GONZALEZ GABRIELA JANETH;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "37088295;Toro Pantoja Rocio Esperanza;SVR239;2600;$ 88.071;$ 624.429;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98393726;ROSERO INSUASTI ANDRES IGNACIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085255088;Pinta Solarte Yinit Shirley;SVR542;0309;$ 42.106;$ 670.394;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12964808;ROSERO IPAZ JUAN MARIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59821330;Cordoba Quintero Maura Elisa;SVR683;1359;$ 307.967;$ 404.533;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12971232;ROSERO MUÑOZ JAIRO ALBERTO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085331907;Rodriguez Bolaños Diego Fernando ;SVR766;1256;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12957294;SALAZAR HERNANDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085275394;Enriquez Rodriguez German Esteban;SVR955;2480;$ 76.208;$ 636.292;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12961633;SALDAÑA ROMO GUILLERMO GERAL;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "37081567;Melo Salazar Mercedes Magola ;SVR970;2734;13638;$ 698.862;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98380970;SANCHEZ BASTIDAS LUIS ALBERTO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1081053905;Muñoz Coral Tatiana ;SVR974;2644;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27432428;SEGOVIA ESPINOSA MARIA RUBIELA DE JESUS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1804322;\"\tRosero Benavides Luis Abelardo \";SVS060;1259;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12991682;SOLARTE BASANTE VICTOR NAVIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085267107;Toro Pantoja Dani William;SVS173;2878;$ 223.143;$ 393.157;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27455263;SOLARTE MUÑOZ MARIA ERNESTINA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30707457;Torres Carmen Luz;SVS178;1761;$ 46.148;$ 666.352;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5297715;SOLARTE VILLAMARIN GERARDO ELIECER;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12973914;Acosta Luna Hermes Alfredo;SVS257;2147;39669;$ 672.831;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27532555;SUAREZ CAGUASANGO DORA LUCIA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13071259;Marcillo Santacruz Ronal Guerling;SVS316;2024;$ 112.228;$ 600.272;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5344626;TAPIA BENAVIDES JORGE RODRIGO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98333568;Rivera Fajardo Segundo Hernando ;SVS362;2924;$ 0;$ 712.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27234963;TELLO ARCINIEGAS MIRYAM EDILMA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98387986;Mora Getial Juan Carlos ;GIM523;1234;$ 5.300;$ 707.200;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "6770759;TENGANAN NARVAEZ TULIO JOSE LUIS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59830680;Fajardo Bolaños Sonia Janeth;GIM315;1987;10850;$ 701.650;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "59176570;TIMANA LOPEZ DALIS DEL SOCORRO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30728063;Pazos Vivas Mercedes;GIM795;0008;$ 50.200;$ 662.300;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "59822636;TIMANA ROQUE MARIA GLADIS;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59832682;Basante Recalde Genith;SLF349;2603;$ 38.300;$ 674.200;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "87350025;TOBAR ARTEAGA JOSE AUGUSTO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12961699;Florez Portillo  Henry Edmundo;SDK252;0263;90600;$ 621.900;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "87531613;TOBAR MORA JOSE EDUARDO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1088798617;Pantoja Rodriguez Gustavo Hermes;SDP488;2132;45300;$ 667.200;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085272797;TORO MENESES WILLIAM HERNAN;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12745933;Ramirez Constain Flavio Hernan;SVP708;1673;$ 1.300;$ 711.200;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085267107;TORO PANTOJA DANI WILLIAM;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27234528;Lagos De  Mora Liria Fanny;SVR807;1451;$ 47.000;$ 665.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "37088295;TORO PANTOJA ROCIO ESPERANZA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98385701;Enriquez Lopez Ignacio;SLE205;2749;$ 23.600;$ 688.900;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5253959;TUTALCHA CALIS SERVIO TULIO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5200033;Villota Amezquita Arturo Gamelin;GIN040;2448;$ 55.500;$ 657.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "37085062;TUTALCHA REINA DIANA DEL PILAR;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27432428;Segovia Espinosa Maria Rubiela De Jesus;GIM818;0202;19200;$ 693.300;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12956683;VALLEJO CUASTUMAL JOSE MARIA HIPOLITO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12997330;Bravo Luis Carlos;GIM002;1964;$ 79.700;$ 632.800;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5278202;VARGAS ZAMORA SEGUNDO FRANCISCO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27155832;Muñoz Neiva Maria Magdalena;SVR175;1933;$ 152.500;$ 560.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5200033;VILLOTA AMEZQUITA ARTURO GAMELIN;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30736184;Benavides Paz Myrian Alicia;SVR877;1282;$ 110.700;$ 601.800;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12992052;VILLOTA LEON OMAR JOSE;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30711396;Benavides Trejo María Elena;SMM545;1274;$ 2.000;$ 710.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27399894;ZAMBRANO DIAZ MARIA NERY;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36758175;Gonzales Bastidas Ines Del Carmen;SVQ052;1343;$ 49.750;$ 662.750;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27076453;ZAMUDIO BASTIDAS ESTELA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59822636;Timana Roque Maria Gladis ;SVR273;1184;$ 10.500;$ 702.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98381745;ARTEAGA MENA OLIMPO JULIAN;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27155626;Echeverria Pantoja Imelda;SVP530;0621;$ 58.000;$ 654.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1233189681;CIFUENTES GUZMAN CRISTHIAN IVAN;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27155626;Echeverria Pantoja Imelda;SVP635;2626;$ 58.000;$ 654.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085295491;CORDOBA MUÑOZ FERNANDO;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12989490;Cabrera Pantoja Benigno;SMM593;2692;$ 61.200;$ 651.300;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1804208;DE LA CRUZ ENRIQUE;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085295091;Criollo Leyton Wilson Ignacio ;GIN182;2768;$ 45.500;$ 667.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1131084084;DELGADO NARVAEZ JULIAN ANDRES;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98397097;Luna Hidrobo John Miguel;GIM334;2861;$ 5.900;$ 706.600;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1087673059;ESCOBAR ESCOBAR MARVIN FERNANDO;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12973914;Acosta Luna Hermes Alfredo;GIM051;3039;$ 39.600;$ 672.900;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1067716877;LATORRE GARCIA YARINSON ENRIQUE;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27231898;Delgado Inga Rosa Elvira;GIM511;2624;$ 46.300;$ 666.200;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98392809;LOPEZ PAZ CARLOS EDUARDO;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27108246;Messa Revelo Alicia Del Socorro ;SDP074;2353;$ 13.900;$ 698.600;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27234468;MELO DE BENAVIDES GLORIA CONCEPCION;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27230842;Pantoja Clara Elisa;SJP074;2061;$ 90.500;$ 622.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085296410;MORA VILLOTA CRISTIAN EDUARDO;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1086019040;Meneses Enriquez Jazmin Alejandra ;GIM260;0159;$ 37.200;$ 675.300;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12752047;OÑATE GARCIA RAUL ALVEIRO;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085296136;Gomajoa Leon Shirley Tatiana ;SVS286;1324;$ 37.500;$ 675.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98325089;QUINTERO FRANCO GERINALDO;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36954026;Puenguenan Bastidas Blanca Nieves ;SVR912;1726;$ 4.500;$ 708.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085331907;RODRIGUEZ BOLAÑOS DIEGO FERNANDO;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98390936;Lopez Botina Segundo Julian;SVR516;1752;$ 500;$ 712.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "36754065;TORRES SINZAJOA MIRIAM ADRIANA;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5353621;Mejia Ordoñez Leandro Javier ;SVQ256;1342;$ 47.500;$ 665.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085282375;ZAMBRANO LOPEZ GERMAN DARIO;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5257307;Moran Jesus Arnulfo;SDP326;2251;$ 63.500;$ 649.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1193470411;SANTANDER MARTINEZ JEISSON DANILO;NO BENEFICIADO POR: MORA EN APORTES -AFILIACION EN 2026 - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36954137;Fajardo Mejia Yolanda Patricia;SVR840;1426;$ 51.500;$ 661.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12951154;AREVALO OÑATE SERVIO TULIO;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1024469377;Lozano Ruiz Edison Andres ;GIM355;2340;$ 122.696;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1094909109;BARRERO URUEÑA LEIDY JOHANNA;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085270599;Gamboa Villota Guadalupe Carolina;SJP682;2531;$ 154.396;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12997330;BRAVO LUIS CARLOS;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "37081563;Chachinoy Cadena Magda Beatriz;SMM211;0208;$ 248.231;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12952866;CABRERA ESPAÑA LAUREANO LIZANDRO;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98393907;Larrañaga López Gustavo Martín;SVR805;2031;$ 481.993;$ 400.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5207523;CALDERON DEJOY JAIRO ALIRIO;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12976431;Soscue Higidio Dario Eugenio;SVP449;2473;$ 286.794;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1086362834;CRIOLLO LEGARDA CARLOS ANDRES;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30741129;Ceballos Fueltala Shirley Patricia;SVQ125;0564;$ 331.881;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1004697763;ESCOBAR PISCAL EIDER JESUS;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59652257;Noguera Solarte Ceres Margarita;SVQ750;0183;$ 134.768;$ 800.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "79724257;JOJOA JOJOA LEONEL FERNANDO;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12994301;Meza Pantoja Libardo Jesús ;SVR578;1294;$ 362.020;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5208977;MATABANCHOY PEJENDINO NILSON ARMANDO;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "37088342;Chalapud Mier Juliana Andrea;SJP844;2403;$ 409.438;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085268900;MAYA ASCUNTAR MARIA FERNANDA;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87531613;Tobar Mora José Eduardo;SJP298;2687;$ 582.031;$ 400.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98333568;RIVERA FAJARDO SEGUNDO HERNANDO;NO BENEFICIADO POR: MORA EN APORTES - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12959751;Chaña Torres Celimo ;SLF440;2621;$ 114.326;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1004572712;ACOSTA ZAMBRANO LUDIVIA MARICELA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12956381;Ramos Guerrero Luis Homero;SDP397;1540;$ 160.799;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "13064301;ALVARES MORILLO WILLIAM HERNAN;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12971481;Potosi Vallejos Luis Antonio;GIM439;1866;$ 388.748;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27218457;ANDRADE ARAUJO FLOR ALBA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98326594;Guerrero Erazo Jairo Armando;SVQ824;1756;$ 217.557;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "59070039;ANDRADE ERASO ANA LUCIA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87530949;Bastidas Rosero Nicolas Alirio;SVS045;1750;251461;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "13009864;ARIAS EDGAR FERNANDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "41742342;Barahona Guerrero Maria Ladis Marlene;SDP594;2334;383162;$ 500.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27302977;ARTEAGA ESCOBAR LUCY MAGDALENA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12995929;Guerrero  Rodriguez Omar Augusto;SVQ374;0479;$ 318.910;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27219373;BASTIDAS CORDOBA ISABEL ODILA MIRIAM;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5297715;Solarte Villamarin Gerardo Eliecer;SMM382;1457;$ 396.200;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085317829;BASTIDAS MONTENEGRO MARIA CAMILA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12964808;Rosero Ipaz Juan María;SDP103;0290;$ 401.235;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "87530949;BASTIDAS ROSERO NICOLAS ALIRIO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98380970;Sanchez Bastidas Luis Alberto;VSF197;2337;$ 402.596;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "5261037;BELTRAN DAVILA LUIS ALBERTO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12962389;Maya Luis Antonio;GIN246;1262;$ 438.016;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "36993279;BENAVIDES CABRERA DOLORES MARGARITA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5278202;Vargas Zamora Segundo Francisco;SDP537;2394;$ 570.201;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30711396;BENAVIDES TREJO MARIA ELENA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27235158;Rosero Romo Zonia Rubi;SVP721;2744;$ 252.781;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "13014529;BENITEZ MEJIA EDUARDO ROBERTO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30713681;Ortiz Erazo Gilde Lucila;SVR711;2985;$ 258.993;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "36265105;BERMEO BERMEO MIREYA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12969054;Chamorro Lopez Luis Antonio;SVP529;1812;$ 263.572;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30712397;BOTINA JOJOA MAGOLA DEL CARMEN;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "52456805;Vera Viveros Maria Alejandra;SMM409;2363;$ 336.367;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12753752;BOTINA TIMARAN NELSON GUSTAVO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13011210;Hernandez Chapid Hugo Querubin;SDO805;0316;$ 441.840;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12997153;BUCHELI BURGOS WILLIAM ALBERTO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5253959;Tutalcha Calis Servio Tulio;SDP927;2352;$ 735.886;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98394032;BUCHELI ROJAS JOSE ANCISAR;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12975524;Chamorro Ortega Carlos Vicente ;SDP428;1478;$ 110.004;$ 602.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1087007098;CABRERA CHAUCANEZ WILSON JAVIER;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12968695;Narvaez Gomez Bernardo Eliseo;SLF469;2615;$ 180.277;$ 532.233;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "13067851;CABRERA MUÑOZ MARIO ALEXANDER;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98360573;Tulcan Meza José Artemio;SVR498;2888;$ 216.311;$ 496.200;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27076319;CAICEDO ORTIZ BERTHA DOLORES;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36954246;Yampuezan Getial Dolores Nancy;SMM281;0170;$ 17.211;$ 695.300;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1085269337;CASTRO PAZOS EDISON HAROLD;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12754334;Guerron Montenegro Jose Byron;SVP461;1458;$ 239.111;$ 473.400;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12979743;CHACHINOY BURBANO LUIS ORLANDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1004697763;Escobar Piscal Eider  Jesus;GIN083;1847;$ 3.314;$ 709.200;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "30741011;CHACHINOY CRIOLLO ANA ISABEL;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59834418;Moreno Ramirez Andrea Del Carmen;SJP231;2103;$ 197.925;$ 514.600;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "98379325;CHAMORRO PORTILLA WILLIAN COLON;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "37088295;Toro Pantoja Rocio Esperanza;SVP738;2075;$ 88.071;$ 624.500;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12959751;CHAÑA TORRES CELIMO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085326569;Cordoba Ruis Erika Vanessa ;SVP427;1477;$ 100.785;$ 611.800;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "27549167;CHAVES VELASQUEZ MARIA ELENA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12959985;Muñoz Muñoz Rolando Raimundo;SVS148;1337;$ 332.539;$ 400.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "1004564189;CHAVEZ FLOREZ ANGELA CATALINA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98215247;Hernandez Hernandez Hugo Celso;SJP419;2296;$ 279.930;$ 600.000;$ 0"
+        "TERCERO;NOMBRE;ESTADO": "12993059;CHECA ROSERO LUIS EDUARDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98400396;Oñate Garcia Edgar Alirio ;SVS096;0773;$ 86.854;$ 626.000;-$ 354"
+        "TERCERO;NOMBRE;ESTADO": "12995338;CORAL MONTENEGRO CARLOS ELIESER;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59070039;Andrade Erazo Ana Lucia;SJP051;2397;$ 27.882;$ 685.000;-$ 382"
+        "TERCERO;NOMBRE;ESTADO": "30719567;CORDOBA CASTILLO NILSA STELLA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27076453;Zamudio Bastidas Estela ;SVP790;1266;$ 30.948;$ 682.000;-$ 448"
+        "TERCERO;NOMBRE;ESTADO": "30716226;CORDOBA DE MALLAMA MARIA ELVIA DE JESUS;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59123508;Ortega Jojoa Ligia Margarita ;SVP584;1480;$ 0;$ 713.000;-$ 500"
+        "TERCERO;NOMBRE;ESTADO": "1085337585;CORDOBA GALLARDO MARIA ALEXANDRA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98381745;\"\tArteaga Mena Olimpo Julian \";SVP684;2400;$ 0;$ 713.000;-$ 500"
+        "TERCERO;NOMBRE;ESTADO": "1085255866;CORDOBA QUINTERO GUIDO ANDRES;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30730497;Ruiz Benavides Alma Nury;SVQ551;0988;$ 31.012;$ 682.000;-$ 512"
+        "TERCERO;NOMBRE;ESTADO": "59821330;CORDOBA QUINTERO MAURA ELISA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1089844378;Erazo Araujo Edilson Alexander;SVQ871;1241;$ 23.392;$ 690.000;-$ 892"
+        "TERCERO;NOMBRE;ESTADO": "1085326569;CORDOBA RUIZ ERIKA VANESSA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87065313;Burbano Santacruz Jairo Alexander ;SVR839;0119;$ 113.799;$ 600.000;-$ 1.299"
+        "TERCERO;NOMBRE;ESTADO": "12994619;CRUZ ERAZO MIGUEL EDUARDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27070024;Rojas De Villota Mariana De Jesus;SVS296;0852;$ 97.826;$ 617.000;-$ 2.326"
+        "TERCERO;NOMBRE;ESTADO": "1085306195;DELGADO CRIOLLO DANIELA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1804208;De La Cruz Enrique ;GIM942;1644;$ 0;$ 715.000;-$ 2.500"
+        "TERCERO;NOMBRE;ESTADO": "1131084678;DELGADO PORTILLA CRISTIAN DAVID;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085306535;Ortiz Yanguatin Lisbeth Alejandra ;SVS118;1940;$ 307.973;$ 409.527;-$ 5.000"
+        "TERCERO;NOMBRE;ESTADO": "12988254;ENRIQUEZ RAMOS EDGAR ORLANDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12988254;Enriquez Ramos Edgar Orlando;GIN023;1484;$ 117.880;$ 600.000;-$ 5.380"
+        "TERCERO;NOMBRE;ESTADO": "1085275394;ENRIQUEZ RODRIGUEZ GERMAN ESTEBAN;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12970324;Guerrero Martinez José Luis;SDO931;1909;$ 49.128;$ 670.000;-$ 6.628"
+        "TERCERO;NOMBRE;ESTADO": "12996279;ERASO MATABANCHOY JOSE ERLINTO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36754293;Sotelo Rosero Milena Maureth;SVR156;1567;120888;$ 600.000;-$ 8.388"
+        "TERCERO;NOMBRE;ESTADO": "5344555;ERASO MORA BAYARDO FRANCISCO;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36950669;Guacales Salazar Dary Yaneth;GIM503;2416;$ 127.824;$ 600.000;-$ 15.324"
+        "TERCERO;NOMBRE;ESTADO": "1089844378;ERAZO ARAUJO EDILSON ALEXANDER;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36950669;Guacales Salazar Dary Yaneth;SVR684;1483;$ 127.824;$ 600.000;-$ 15.324"
+        "TERCERO;NOMBRE;ESTADO": "27068413;ESCOBAR DE NARVAEZ LIGIA ELISA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98390651;Cabrera Pantoja Ignacio;SDP661;2361;$ 129.572;$ 600.000;-$ 17.072"
+        "TERCERO;NOMBRE;ESTADO": "12968630;ESTRADA NARVAEZ LUCIO MARINO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12954950;Ibarra Jose Silvio;SMM303;1263;$ 129.892;$ 600.000;-$ 17.392"
+        "TERCERO;NOMBRE;ESTADO": "36954137;FAJARDO MEJIA YOLANDA PATRICIA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12979080;Castro Martinez Jesus Alejandro;SJP136;2431;$ 131.696;$ 600.000;-$ 19.196"
+        "TERCERO;NOMBRE;ESTADO": "59813210;FLOREZ BENAVIDES BLANCA INES;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12956683;Vallejo Cuastumal Jose Maria Hipolito;SDP581;2281;$ 135.511;$ 600.000;-$ 23.011"
+        "TERCERO;NOMBRE;ESTADO": "1085270599;GAMBOA VILLOTA GUADALUPE CAROLINA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87532899;Lopez Portilla Jose Herney;SVQ770;0357;$ 436.462;$ 600.000;-$ 23.962"
+        "TERCERO;NOMBRE;ESTADO": "30709253;GARCIA MARIELA DEL SOCORRO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13016211;Cardenas Gonzales German Augusto;SVP878;0176;$ 136.781;$ 600.000;-$ 24.281"
+        "TERCERO;NOMBRE;ESTADO": "27253523;GETIAL BENAVIDES NANCY PATRICIA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59176784;Riaño Delgado Lida Maria;SVR428;0927;$ 727.080;$ 600.000;-$ 29.580"
+        "TERCERO;NOMBRE;ESTADO": "1085296136;GOMAJOA LEON SHIRLEY TATIANA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30741227;Rosero Gonzalez Gabriela Janeth;GIM141;0774;$ 145.061;$ 600.000;-$ 32.561"
+        "TERCERO;NOMBRE;ESTADO": "36758175;GONZALES BASTIDAS INES DEL CARMEN;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98399089;Portilla Armero Fabio Ernesto;GIM957;3001;$ 145.340;$ 600.000;-$ 32.840"
+        "TERCERO;NOMBRE;ESTADO": "98326594;GUERRERO ERAZO JAIRO ARMANDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5263576;Bernal Pantoja Luis Eduardo;SVS294;1648;$ 346.173;$ 400.000;-$ 33.673"
+        "TERCERO;NOMBRE;ESTADO": "12970324;GUERRERO MARTINEZ JOSE LUIS;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87065088;Parra Cedeño Fabian Esteban;SVQ948;1397;$ 40.209;$ 712.500;-$ 40.209"
+        "TERCERO;NOMBRE;ESTADO": "12754334;GUERRON MONTENEGRO JOSE BYRON;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1007281927;Guarnica Gomez Lorena Elizabeth ;SVS251;0539;$ 43.073;$ 712.500;-$ 43.073"
+        "TERCERO;NOMBRE;ESTADO": "36954867;IMBAJOA CHACHINOY NANCY ROCIO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "37081231;Matabanchoy Mosquera Leidy Johanna;SVS307;2243;$ 158.732;$ 600.000;-$ 46.232"
+        "TERCERO;NOMBRE;ESTADO": "41116590;IPIALES MELO LUZ ANGELICA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30712814;Botina Jojoa Olga Gladys;GIN050;2522;$ 160.516;$ 600.000;-$ 48.016"
+        "TERCERO;NOMBRE;ESTADO": "30742368;JURADO SALAZAR AYDA MERCEDES;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5262499;Lagos  Jose Fidencio;SVR815;1452;$ 361.262;$ 400.000;-$ 48.762"
+        "TERCERO;NOMBRE;ESTADO": "1089847352;LAGOS TOBAR DANY NORBERTO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1004254856;Garcia Cabrera Sebastian David ;GIM581;1665;$ 364.004;$ 400.000;-$ 51.504"
+        "TERCERO;NOMBRE;ESTADO": "98393907;LARRAÑAGA LOPEZ GUSTAVO MARTIN;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27234963;Tello Arciniegas Miryam Edilma;SVQ161;0736;$ 165.101;$ 600.000;-$ 52.601"
+        "TERCERO;NOMBRE;ESTADO": "12754569;LOPEZ RIASCOS OSCAR FERNEY;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59815395;Alvear Rosero Neiby Alexy;SVQ780;2327;$ 368.144;$ 400.000;-$ 55.644"
+        "TERCERO;NOMBRE;ESTADO": "36758886;LOPEZ RIVERA CAROLINA ANDREA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12754569;Lopez Riascos Oscar Ferney;SDO783;0204;$ 175.363;$ 600.000;-$ 62.863"
+        "TERCERO;NOMBRE;ESTADO": "1233193736;LOPEZ SANTACRUZ ANDRES FELIPE;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12754569;Lopez Riascos Oscar Ferney;SVR603;1890;$ 175.363;$ 600.000;-$ 62.863"
+        "TERCERO;NOMBRE;ESTADO": "12979436;MADROÑERO IBARRA JOSE ANTONIO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27219373;Bastidas Cordoba Isabel Odila;GIM062;0358;$ 175.809;$ 600.000;-$ 63.309"
+        "TERCERO;NOMBRE;ESTADO": "13071259;MARCILLO SANTACRUZ RONAL GUERLING;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085261933;Benavides Narvaez Luis Gabriel ;GIN156;1609;$ 176.422;$ 600.000;-$ 63.922"
+        "TERCERO;NOMBRE;ESTADO": "5353621;MEJIA ORDOÑEZ LEANDRO JAVIER;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12992149;Rivera Jesus Artemio;SVQ243;1288;$ 189.772;$ 600.000;-$ 77.272"
+        "TERCERO;NOMBRE;ESTADO": "37081567;MELO SALAZAR MERCEDES MAGOLA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1010115833;Cordoba Ortega David Sebastian;SVS204;1955;$ 193.030;$ 600.000;-$ 80.530"
+        "TERCERO;NOMBRE;ESTADO": "1086019040;MENESES ENRIQUEZ JAZMIN ALEJANDRA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98390692;Martinez Muñoz  Bairo Alonso;SJP687;2776;$ 194.166;$ 600.000;-$ 81.666"
+        "TERCERO;NOMBRE;ESTADO": "12994301;MEZA PANTOJA LIBARDO JESUS;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27549167;Chaves Velasquez Maria Elena;SDO009;2025;$ 199.179;$ 600.000;-$ 86.679"
+        "TERCERO;NOMBRE;ESTADO": "30724802;MONCAYO DE VELASCO MARIA ESPERANZA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "6381590;Trujillo Andrade Camilo Raimundo ;SLF818;0300;$ 0;$ 800.000;-$ 87.500"
+        "TERCERO;NOMBRE;ESTADO": "59817650;MORA LAGOS FLOR DEL CARMEN;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085252100;Coral Bravo Manuel Alejandro;GIN048;0359;$ 202.060;$ 600.000;-$ 89.560"
+        "TERCERO;NOMBRE;ESTADO": "5257307;MORAN JESUS ARNULFO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36751918;Betancourth Moreno Ana Paola;GIM913;1406;$ 203.013;$ 600.000;-$ 90.513"
+        "TERCERO;NOMBRE;ESTADO": "59834418;MORENO RAMIREZ ANDREA DEL CARMEN;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1087413597;Oviedo Maya Diego Braulio;SVQ554;2384;$ 203.018;$ 600.000;-$ 90.518"
+        "TERCERO;NOMBRE;ESTADO": "12959985;MUÑOZ MUÑOZ ROLANDO RAIMUNDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085291209;Ortega Eraso Silene Fernanda;SMM530;2635;$ 204.283;$ 600.000;-$ 91.783"
+        "TERCERO;NOMBRE;ESTADO": "27155832;MUÑOZ NEIVA MARIA MAGDALENA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1018463508;Jimenez Chacon Lina Maria ;SVS103;1743;$ 206.748;$ 600.000;-$ 94.248"
+        "TERCERO;NOMBRE;ESTADO": "98387730;MUÑOZ OLIVA JORGE DANILO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27380839;Chacon Chamorro Ligia Cecilia;SVS320;0286;$ 208.830;$ 600.000;-$ 96.330"
+        "TERCERO;NOMBRE;ESTADO": "1061088451;MUÑOZ ORTEGA JESSICA ANDREA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27089811;Portillo Montenegro Sandra Patricia;GIM912;2370;$ 210.866;$ 600.000;-$ 98.366"
+        "TERCERO;NOMBRE;ESTADO": "1193265984;MUÑOZ ORTEGA LINNY YIBETH;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98397483;Ortega Isacaz Dario Ruperto;SVR222;1598;$ 411.036;$ 400.000;-$ 98.536"
+        "TERCERO;NOMBRE;ESTADO": "98399389;NARVAEZ ARTEAGA SANDRO JAIME;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27234110;Arteaga De Basante Marta Elvia;SJP515;0137;$ 347.905;$ 600.000;-$ 98.805"
+        "TERCERO;NOMBRE;ESTADO": "87570673;NAVARRO BASTIDAS ALFONSO HIPOLITO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1019141794;Moreno Lopez Luis Carlos ;SLF578;0327;$ 157.511;$ 655.000;-$ 100.011"
+        "TERCERO;NOMBRE;ESTADO": "27400120;OLIVA ROSERO GLORIA MILENY;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085247069;Ortiz Sacro Mauricio Alejandro ;GIN077;2419;$ 217.157;$ 600.000;-$ 104.657"
+        "TERCERO;NOMBRE;ESTADO": "98400396;OÑATE GARCIA EDGAR ALIRIO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1089846476;Mora Rosero Diego Omidio;SVS376;2860;$ 417.562;$ 400.000;-$ 105.062"
+        "TERCERO;NOMBRE;ESTADO": "59123508;ORTEGA JOJOA LIGIA MARGARITA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36952453;Muñoz Quiroga Gloria Milena;GIM959;0842;$ 217.714;$ 600.000;-$ 105.214"
+        "TERCERO;NOMBRE;ESTADO": "30713681;ORTIZ ERAZO GILDE LUCILA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30722188;García María Del Pilar;SJP090;2462;$ 220.584;$ 600.000;-$ 108.084"
+        "TERCERO;NOMBRE;ESTADO": "5210522;ORTIZ HERNANDEZ ELIECER MONAR;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12961643;Jamondino Meneses Carlos Humberto;GIM477;2691;$ 221.097;$ 600.000;-$ 108.597"
+        "TERCERO;NOMBRE;ESTADO": "1085306535;ORTIZ YANGUATIN LISBETH ALEJANDRA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12953975;Burgos Noguera Libardo Raul;SDP150;2326;$ 224.891;$ 600.000;-$ 112.391"
+        "TERCERO;NOMBRE;ESTADO": "14318741;PANTOJA BASTIDAS JESUS YEROVI;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30717769;Díaz Narváez Gloria De Jesús;SVR127;1608;$ 227.706;$ 600.000;-$ 115.206"
+        "TERCERO;NOMBRE;ESTADO": "27230842;PANTOJA CLARA ELISA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59818757;Lopez Sanchez Deysi Adriana;SVS391;2799;$ 228.551;$ 600.000;-$ 116.051"
+        "TERCERO;NOMBRE;ESTADO": "27067135;PASTAS DE RODRIGUEZ MARIA JOSEFINA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27090972;Criollo Portillo Sandra Patricia;SVS041;1254;$ 228.908;$ 600.000;-$ 116.408"
+        "TERCERO;NOMBRE;ESTADO": "30728063;PAZOS VIVAS MERCEDES;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87065122;Muñoz Rosero Diego Fernando;SVS047;0745;$ 231.164;$ 600.000;-$ 118.664"
+        "TERCERO;NOMBRE;ESTADO": "1085255088;PINTA SOLARTE YINIT SHIRLEY;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12745378;Pantoja Gustin Hernando Arturo ;SMM332;2662;$ 234.501;$ 600.000;-$ 122.001"
+        "TERCERO;NOMBRE;ESTADO": "27078484;PORTILLO DE SANTACRUZ MARIA BERTHA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30706255;Hidalgo Arteaga Bertha Irene;SVP812;1003;$ 237.744;$ 600.000;-$ 125.244"
+        "TERCERO;NOMBRE;ESTADO": "1085303724;POTOSI CHAÑA DARY ALEXANDRA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98332600;Gomez López Ignacio Adolfo;SMM337;0340;$ 241.508;$ 600.000;-$ 129.008"
+        "TERCERO;NOMBRE;ESTADO": "36954026;PUENGUENAN BASTIDAS BLANCA NIEVES;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27224137;Goyes Maria Angelica;SVQ787;2958;$ 46.335;$ 800.000;-$ 133.835"
+        "TERCERO;NOMBRE;ESTADO": "12745933;RAMIREZ COSTAIN FLAVIO HERNAN;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12992052;Villota Leon Omar Jose;GIM494;1462;$ 249.059;$ 600.000;-$ 136.559"
+        "TERCERO;NOMBRE;ESTADO": "12754494;REVELO BRAVO LUIS ARMANDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1233189491;Pejendino Montenegro Jimmy Danilo;SDP004;2667;$ 252.961;$ 600.000;-$ 140.461"
+        "TERCERO;NOMBRE;ESTADO": "12992149;RIVERA JESUS ARTEMIO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12746948;Arteaga Hidalgo Edgar Andres ;SLF179;0886;$ 255.069;$ 600.000;-$ 142.569"
+        "TERCERO;NOMBRE;ESTADO": "1086364061;RIVERA SOLARTE MARIO ANDRES;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59824535;Lopez Paredes Maria Del Carmen;SVR245;1559;$ 257.672;$ 600.000;-$ 145.172"
+        "TERCERO;NOMBRE;ESTADO": "27070024;ROJAS DE VILLOTA MARIANA DE JESUS;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5208205;Parra Fajardo Jose Jesus;SVP632;0313;$ 60.850;$ 800.000;-$ 148.350"
+        "TERCERO;NOMBRE;ESTADO": "5252257;ROMERO CHAVEZ LUIS EDUARDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27373892;Ascuntar Maria Del Transito ;SVQ400;0428;$ 263.356;$ 600.000;-$ 150.856"
+        "TERCERO;NOMBRE;ESTADO": "59313045;ROSERO CHAÑA MARIA VERONICA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5204170;Cantuca Nupan Evelio Saul;SVP770;1373;$ 465.844;$ 400.000;-$ 153.344"
+        "TERCERO;NOMBRE;ESTADO": "27203694;ROSERO CORDOBA NELLY STELLA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59385039;Tulcan Meza Ana Marlene;GIN086;1547;$ 267.432;$ 600.000;-$ 154.932"
+        "TERCERO;NOMBRE;ESTADO": "98195235;ROSERO ERAZO NELSON HERNAN;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "14993350;Onofre Armero Deiro Baudilio ;GIM854;2389;$ 267.572;$ 600.000;-$ 155.072"
+        "TERCERO;NOMBRE;ESTADO": "30730497;RUIZ BENAVIDES ALMA NURY;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13014529;Benitez Mejia Eduardo Roberto ;SDO935;0306;$ 268.166;$ 600.000;-$ 155.666"
+        "TERCERO;NOMBRE;ESTADO": "13070045;SALAZAR GUERRERO JONY ROLANDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59828004;Basante Sonia Milena;SLF505;1309;$ 269.605;$ 600.000;-$ 157.105"
+        "TERCERO;NOMBRE;ESTADO": "1193098462;SANTANDER ESTRADA DIEGO FERNANDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27400120;Oliva Rosero Gloria Mileny;SMM577;2360;$ 278.096;$ 600.000;-$ 165.596"
+        "TERCERO;NOMBRE;ESTADO": "1085274443;SARASTY ALMEIDA SAIRA ALEXANDRA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085297238;Meneses Delgado Herlin Jonnathan ;SVQ546;1517;$ 79.288;$ 800.000;-$ 166.788"
+        "TERCERO;NOMBRE;ESTADO": "12976431;SOSCUE HIGIDIO DARIO EUGENIO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30743592;Lopez Igua Yolanda Del Socorro;SJP295;2584;$ 286.318;$ 600.000;-$ 173.818"
+        "TERCERO;NOMBRE;ESTADO": "36754293;SOTELO ROSERO MILENA MAURETH;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5210522;Ortiz Hernandez Elieser Monar;SJP269;2313;287319;$ 600.000;-$ 174.819"
+        "TERCERO;NOMBRE;ESTADO": "87717739;TEPUD NORBERTO GERARDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27532555;Suarez Caguazango Dora Lucia;SJP039;2510;$ 289.294;$ 600.000;-$ 176.794"
+        "TERCERO;NOMBRE;ESTADO": "59824339;TEPUD SANDRA MARILU;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27469435;Burgos Chachinoy Amable Cordula;SMM402;1283;$ 289.964;$ 600.000;-$ 177.464"
+        "TERCERO;NOMBRE;ESTADO": "12957231;TORO MOISES ERASMO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27287384;Legarda Legarda Yanira Mariela;SVR405;1622;$ 495.990;$ 400.000;-$ 183.490"
+        "TERCERO;NOMBRE;ESTADO": "30707457;TORRES DE ROSERO CARMEN LUZ;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27218457;Andrade Flor Alba;SLF211;0220;$ 297.818;$ 600.000;-$ 185.318"
+        "TERCERO;NOMBRE;ESTADO": "59385039;TULCAN MEZA ANA MARLENE;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30712397;Botina Jojoa Magola Del Carmen;GIL987;2368;$ 298.230;$ 600.000;-$ 185.730"
+        "TERCERO;NOMBRE;ESTADO": "12966365;USCATEGUI AVILA CARLOS AUGUSTO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5208554;Fajardo Suarez Deiby Royer;SLF484;2771;$ 301.406;$ 600.000;-$ 188.906"
+        "TERCERO;NOMBRE;ESTADO": "1844748;VALLEJOS PANTOJA JESUS GERARDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12969268;Ortega España Diogenes Ciceron;SMM584;1311;$ 302.986;$ 600.000;-$ 190.486"
+        "TERCERO;NOMBRE;ESTADO": "1085293223;VELEZ MEJIA YULIANA MARCELA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "37085062;Tutalcha Reina Diana ;SVQ526;0344;$ 373.580;$ 600.000;-$ 192.780"
+        "TERCERO;NOMBRE;ESTADO": "52456805;VERA VIVEROS MARIA ALEJANDRA;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "79950146;Alvear Acosta Nilsen Artely;GIM709;2679;$ 254.128;$ 658.372;-$ 200.000"
+        "TERCERO;NOMBRE;ESTADO": "5309981;VILLARREAL GUERRA AMANCIO HERALDO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13067851;Cabrera Muñoz Mario Alexander;SVR560;2355;$ 84.308;$ 828.192;-$ 200.000"
+        "TERCERO;NOMBRE;ESTADO": "98400040;VILLOTA MEZA JORGE LUIS;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12961633;Saldaña Romo Guillermo Geral;GIM573;2811;$ 317.117;$ 600.000;-$ 204.617"
+        "TERCERO;NOMBRE;ESTADO": "98399886;VILLOTA QUENAN FIDENCIO LEONEL;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085317829;Bastidas Montenegro Maria Camila;SVQ183;1614;$ 519.133;$ 400.000;-$ 206.633"
+        "TERCERO;NOMBRE;ESTADO": "36954246;YAMPUEZAN GETIAL DOLORES NANCI;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87717739;Tepud Norberto Gerardo;SLF692;0326;$ 521.863;$ 400.000;-$ 209.363"
+        "TERCERO;NOMBRE;ESTADO": "37004647;YANDUN JETIAL BELLAMIRA;REDIME INCENTIVO NAVIDEÑO 2026"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12996006;Cantuca Medardo Feliciano;SMM544;2362;$ 324.480;$ 600.000;-$ 211.980"
+        "TERCERO;NOMBRE;ESTADO": "5249715;ZAMORA MENA LIBARDO CALIXTO;NO BENEFICIADO POR: MORA EN APORTES - - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "36990808;Cárdenas Paredes Elga Nohemi;SVR751;1204;$ 326.164;$ 600.000;-$ 213.664"
+        "TERCERO;NOMBRE;ESTADO": "12980226;MORAN ERASO PEREGRINO RAFAEL;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -SALDO DE POLIZAS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085272797;Toro Meneses William Hernan;SMM259;0200;$ 328.346;$ 600.000;-$ 215.846"
+        "TERCERO;NOMBRE;ESTADO": "1131084306;ORTEGA MOCAYO CRISTIAN HERNEY;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -SALDO DE POLIZAS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30720473;Hidalgo De Bacca María Eugenia;GIL947;1947;$ 329.802;$ 600.000;-$ 217.302"
+        "TERCERO;NOMBRE;ESTADO": "27354175;BASANTE PORTILLA AURA ALICIA;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085303724;Potosi Chaña Dary Alexandra;SMM053;0123;$ 531.929;$ 400.000;-$ 219.429"
+        "TERCERO;NOMBRE;ESTADO": "98388589;BOLAÑOS MONTILLA JHON ANTONIO;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "18156130;Parra Acosta Elmer Yovany;SVP585;1456;$ 0;$ 933.334;-$ 220.834"
+        "TERCERO;NOMBRE;ESTADO": "12752842;CALDERON BACCA LUIS ROLANDO;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085284664;Pantoja Erazo Johnler Fabio;SVS030;0817;$ 336.052;$ 600.000;-$ 223.552"
+        "TERCERO;NOMBRE;ESTADO": "5248511;DAVID MARTINEZ MESIAS;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98394032;Bucheli Rojas Jose Ancisar ;SDP448;1432;$ 343.588;$ 600.000;-$ 231.088"
+        "TERCERO;NOMBRE;ESTADO": "34601627;ERASO NOHORA JANETH;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12996990;Chamorro Palacios Henry James;SVP657;0250;$ 346.406;$ 600.000;-$ 233.906"
+        "TERCERO;NOMBRE;ESTADO": "98135603;GUERRERO ENRIQUEZ JESUS ENIMER;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12753752;Botina Timaran Nelson Gustavo ;SVP736;1400;$ 347.270;$ 600.000;-$ 234.770"
+        "TERCERO;NOMBRE;ESTADO": "5204472;LEON ERASO EDISON LENIS;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27399894;Zambrano Diaz Maria Nery;SVR179;1548;$ 351.130;$ 600.000;-$ 238.630"
+        "TERCERO;NOMBRE;ESTADO": "30728218;LOPEZ PEJENDINO AURA LUCILA;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5256676;Bastidas Bastidas Olmedo Querubin;SVQ936;1097;$ 14.552;$ 938.500;-$ 240.552"
+        "TERCERO;NOMBRE;ESTADO": "12994570;MEJIA ORTEGA PEDRO ALVARO;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13071742;Larrañaga Mora German Ignacio ;SDP431;0356;$ 359.154;$ 600.000;-$ 246.654"
+        "TERCERO;NOMBRE;ESTADO": "98399987;MORA GETIAL FRANK JAVIER;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12960893;López Chamorro Julio Cesar;SJP656;0884;$ 359.702;$ 600.000;-$ 247.202"
+        "TERCERO;NOMBRE;ESTADO": "1081053905;MUÑOZ CORAL TATIANA;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085259231;Ceballos Maria Delia;GIM506;2622;$ 360.094;$ 600.000;-$ 247.594"
+        "TERCERO;NOMBRE;ESTADO": "1193458363;ORTEGA GUACALES ELKIN DANNER;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30719567;Cordoba Castillo Nilsa Stella ;SVQ141;1346;$ 363.112;$ 600.000;-$ 250.612"
+        "TERCERO;NOMBRE;ESTADO": "18156130;PARRA ACOSTA ELMER YOVANY;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5261037;Beltran Davila Luis Alberto;SLF535;2485;$ 364.437;$ 600.000;-$ 251.937"
+        "TERCERO;NOMBRE;ESTADO": "1087958641;PARRA GAMBOA JUAN CARLOS;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1004192040;Carvajal Burbano Leidy Diana;GIM389;1632;$ 366.751;$ 600.000;-$ 254.251"
+        "TERCERO;NOMBRE;ESTADO": "1233195554;PORTILLO IGUAD MONICA ALEXANDRA;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5306261;Ascuntar Igua Jose Libardo;SLF689;2658;$ 370.419;$ 600.000;-$ 257.919"
+        "TERCERO;NOMBRE;ESTADO": "59823162;PRADO CRUZ MERY BETTY;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "40075504;Cumbe Parra Anedt;SLF468;2050;$ 373.970;$ 600.000;-$ 261.470"
+        "TERCERO;NOMBRE;ESTADO": "98325367;QUINTERO ESPINOZA ENRIQUE ANTONIO;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98379325;Chamorro Portilla Willian Colon ;GIL954;2595;$ 374.566;$ 600.000;-$ 262.066"
+        "TERCERO;NOMBRE;ESTADO": "87452970;RODRIGUEZ CUNDAR LUIS ALBERTO;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98397594;Gonzalez Sanchez Hector Jimmy;SDN482;0048;$ 577.734;$ 400.000;-$ 265.234"
+        "TERCERO;NOMBRE;ESTADO": "1804322;ROSERO BENAVIDES LUIS ABELARDO;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085306195;Delgado Criollo Daniela ;SMM307;1494;$ 382.486;$ 600.000;-$ 269.986"
+        "TERCERO;NOMBRE;ESTADO": "98387748;TREJO DIAZ NESTOR ENRIQUE;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87572848;Narvaez Narvaez Roman Alfonso;SVP885;0404;$ 385.875;$ 600.000;-$ 273.375"
+        "TERCERO;NOMBRE;ESTADO": "6381590;TRUJILLO ANDRADE CAMILO RAIMUNDO;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87070214;Fajardo Suarez Marvin Fernando ;SMM308;1308;$ 388.594;$ 600.000;-$ 276.094"
+        "TERCERO;NOMBRE;ESTADO": "6218153;VARGAS ZAMORA MARCO AURELIO;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87063032;Jimenez Lopez Jose Alfredo ;SMM592;0588;$ 395.773;$ 600.000;-$ 283.273"
+        "TERCERO;NOMBRE;ESTADO": "30741837;ZAMBRANO MIER ANA LUCIA;NO BENEFICIADO POR:  -AFILIACION EN 2026 -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5262461;Mirama Andrade Francisco Javier;SDN717;1715;$ 601.289;$ 400.000;-$ 288.789"
+        "TERCERO;NOMBRE;ESTADO": "1086016126;CABRERA ENRIQUEZ EVER DANILO;NO BENEFICIADO POR:  -AFILIACION EN 2026 - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87350025;Tobar Arteaga Jose Augusto;SDP288;2817;$ 403.610;$ 600.000;-$ 291.110"
+        "TERCERO;NOMBRE;ESTADO": "1085267608;PANTOJA BASTIDAS PANTOJA BASTIDAS ROBERTH DARIO DARIO;NO BENEFICIADO POR:  -AFILIACION EN 2026 - -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5344555;Eraso Mora Bayardo Francisco;SVP821;2641;$ 407.149;$ 600.000;-$ 294.649"
+        "TERCERO;NOMBRE;ESTADO": "1089846165;TORO RODRIGUEZ JESUS ALBERTO;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -SALDO DE POLIZAS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12984777;Rivera Pabon Jorge Guillermo;SDP252;2359;$ 407.792;$ 600.000;-$ 295.292"
+        "TERCERO;NOMBRE;ESTADO": "1085297238;MENESES DELGADO HERLIN JONNATHAN;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -MORA ACUERDO DE PAGO"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98397483;Ortega Isacaz Dario Ruperto;GIM516;1679;$ 411.036;$ 600.000;-$ 298.536"
+        "TERCERO;NOMBRE;ESTADO": "12746948;ARTEAGA HIDALGO EDGAR ANDRES;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12959416;Insusaty Garcia  Guillermo Rodrigo;SDP183;0195;$ 415.899;$ 600.000;-$ 303.399"
+        "TERCERO;NOMBRE;ESTADO": "1085261933;BENAVIDES NARVAEZ LUIS GABRIEL;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12971232;Rosero Muñoz Jairo Alberto;SVQ998;2099;$ 416.503;$ 600.000;-$ 304.003"
+        "TERCERO;NOMBRE;ESTADO": "30738707;BOTINA TABLA ELIZABET;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "5344626;Tapia Benavides Jorge Rodrigo;SDP988;1993;$ 419.050;$ 600.000;-$ 306.550"
+        "TERCERO;NOMBRE;ESTADO": "30705333;CHICAIZA CHICAIZA ROSA NHORY STELLA;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59827021;Cordoba Muñoz Edilma Socorro ;GIM119;1849;$ 579.632;$ 600.000;-$ 313.532"
+        "TERCERO;NOMBRE;ESTADO": "1085295091;CRIOLLO LEYTON WILSON IGNACIO;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30741782;Bolaños Ortiz Edis Zenaida ;SDN535;1892;$ 429.263;$ 600.000;-$ 316.763"
+        "TERCERO;NOMBRE;ESTADO": "1004254856;GARCIA CABRERA SEBASTIAN DAVID;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59821650;Montenegro Mera  Liliana Del Rosario;GIL951;1269;$ 430.774;$ 600.000;-$ 318.274"
+        "TERCERO;NOMBRE;ESTADO": "87531847;LOPEZ PORTILLA RIVER HERMES;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "9920530;Guerrero Rivadeneira Giraldo Clarencio;SDP287;1930;$ 432.859;$ 600.000;-$ 320.359"
+        "TERCERO;NOMBRE;ESTADO": "1085345877;MORA LOPEZ ANGELA GABRIELA;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085333723;Pianda Maya Harold Yamit;SJP792;1257;$ 433.066;$ 600.000;-$ 320.566"
+        "TERCERO;NOMBRE;ESTADO": "87572848;NARVAEZ NARVAEZ ROMAN ALFONSO;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "59817650;Mora Lagos Flor Del Carmen;SVS352;2035;$ 435.070;$ 600.000;-$ 322.570"
+        "TERCERO;NOMBRE;ESTADO": "87303580;SOBERON CORDOBA JAIME ELIESER;NO BENEFICIADO POR:  - -PENDIENTE CURSO DE COOPERATIVISMO -"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12973854;Orejuela Bolaños Victor Hugo ;GIM501;1247;$ 441.388;$ 600.000;-$ 328.888"
+        "TERCERO;NOMBRE;ESTADO": "27072130;CABRERA DE RAMIREZ IRMA MARIA;NO BENEFICIADO POR:  - - -SALDO DE POLIZAS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12985678;Jojoa Delgado Jose Olegario;SDP578;2292;$ 441.538;$ 600.000;-$ 329.038"
+        "TERCERO;NOMBRE;ESTADO": "1080041491;ESTRADA TOBAR JAZMIN ALEJANDRA;NO BENEFICIADO POR:  - - -SALDO DE POLIZAS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "13064301;Alvares Morillo Willian Hernan;SDN538;1690;$ 655.004;$ 600.000;-$ 337.604"
+        "TERCERO;NOMBRE;ESTADO": "12747327;HERRERA ASCUNTAR VICTOR FERNANDO;NO BENEFICIADO POR:  - - -SALDO DE POLIZAS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98380542;Benavides Pantoja Luis Omar;SVP712;0600;$ 451.389;$ 600.000;-$ 338.889"
+        "TERCERO;NOMBRE;ESTADO": "1085300438;LOPEZ AGREDA MAIDIN YOLIETH;NO BENEFICIADO POR:  - - -SALDO DE POLIZAS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12966365;Uscategui  Avila Carlos Augusto;SVP446;1941;$ 451.857;$ 600.000;-$ 339.357"
+        "TERCERO;NOMBRE;ESTADO": "30707578;OBANDO YOLANDA;NO BENEFICIADO POR:  - - -SALDO DE POLIZAS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27077418;Botina De Criollo Maria Del Socorro;SVP709;2675;$ 457.087;$ 600.000;-$ 344.587"
+        "TERCERO;NOMBRE;ESTADO": "98377859;QUIÑONES MALES SERVIO ALDEMAR;NO BENEFICIADO POR:  - - -SALDO DE POLIZAS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30740167;Delgado Calvachi Luz Dolores;SVR238;2428;$ 662.570;$ 400.000;-$ 350.070"
+        "TERCERO;NOMBRE;ESTADO": "1004134853;BURBANO RIASCOS LISBETH SOFIA;NO BENEFICIADO POR:  - - -SALDO CREDITOS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "30738707;Botina Tabla Elizabet;SDN739;1870;$ 510.469;$ 600.000;-$ 397.969"
+        "TERCERO;NOMBRE;ESTADO": "12969054;CHAMORRO LOPEZ LUIS ANTONIO;NO BENEFICIADO POR:  - - -SALDO CREDITOS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12997225;Folleco  Reyes Jaime Orlando;GIM600;0265;$ 511.585;$ 600.000;-$ 399.085"
+        "TERCERO;NOMBRE;ESTADO": "13011210;HERNANDEZ CHAPID HUGO QUERUBIN;NO BENEFICIADO POR:  - - -SALDO CREDITOS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98393726;Rosero Insuasti Ignacio Andres ;SVR305;2754;$ 512.847;$ 600.000;-$ 400.347"
+        "TERCERO;NOMBRE;ESTADO": "1088798617;PANTOJA RODRIGUEZ GUSTAVO HERMES;NO BENEFICIADO POR:  - - -SALDO CREDITOS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87067681;Anama Jojoa Johan Fredy;SLF335;2633;$ 513.826;$ 600.000;-$ 401.326"
+        "TERCERO;NOMBRE;ESTADO": "87065088;PARRA CEDEÑO FABIAN ESTEBAN;NO BENEFICIADO POR:  - - -SALDO CREDITOS"
     },
     {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12990571;Montenegro Mafla Ramiro Filadelfo;SVP798;1414;$ 518.191;$ 600.000;-$ 405.691"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1085254800;Delgado Criollo Juan Carlos;SJP237;2864;$ 537.611;$ 600.000;-$ 425.111"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98388769;Chavez Jaramillo Jarvey Eduardo;SVS131;1297;$ 541.982;$ 600.000;-$ 429.482"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98396704;Chalaput Mier Pablo Martin;SDO037;2376;$ 542.353;$ 600.000;-$ 429.853"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "87572034;Delgado Martinez Ramiro Emilio;GIM617;1585;$ 561.293;$ 600.000;-$ 448.793"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "27231923;Lara Benavides Betty Graciela;SJP865;2795;$ 577.981;$ 600.000;-$ 465.481"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12951154;Arevalo Oñate Servio Tulio;SDO757;0001;$ 778.742;$ 400.000;-$ 466.242"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "1131084979;Enriquez Gomez Hernan Ferney ;GIN079;2573;$ 579.381;$ 600.000;-$ 466.881"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12988556;Rodriguez Yela Guillermo Ramiro ;SDM443;1380;$ 587.252;$ 600.000;-$ 474.752"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12963402;Guevara Criollo Pedro Carlos;SDO481;2163;$ 599.955;$ 600.000;-$ 487.455"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "12976794;Meza Gordillo Jorge Felix;SVR737;2425;$ 623.000;$ 600.000;-$ 510.500"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98215350;Garcia Salas Bernardo Alveiro;SVS247;1099;$ 856.762;$ 600.000;-$ 744.262"
-    },
-    {
-        "Cedula;Nombre;Placa ;Orden;EXCEDENTES;ABONADO;SALDO": "98399886;Villota Quenan Fidencio Leonel;SJP852;2398;$ 1.101.362;$ 400.000;-$ 788.862"
+        "TERCERO;NOMBRE;ESTADO": "98360573;TULCAN MEZA JOSE ARTEMIO;NO BENEFICIADO POR:  - - -MORA ACUERDO DE PAGO"
     }
 ];
 
-        // LÓGICA DE BÚSQUEDA Y PROCESAMIENTO
-        document.getElementById('search-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const placaInput = document.getElementById('placa').value.trim().toUpperCase();
-            const cedulaInput = document.getElementById('cedula').value.trim();
-            const errorBox = document.getElementById('error-box');
-            const resultCard = document.getElementById('result-card');
+    const WHATSAPP_TESORERIA = "573215999097";
 
-            errorBox.style.display = 'none';
-            resultCard.style.display = 'none';
+    function parsearAsociados(lista) {
+      return lista
+        .map((item) => {
+          const rawLine =
+            typeof item === "string"
+              ? item
+              : Object.values(item || {})[0] || "";
+          const partes = String(rawLine).split(";");
+          const tercero = (partes[0] || "").replace(/\D/g, "").trim();
+          const nombre = (partes[1] || "").trim();
+          const estadoRaw = partes.slice(2).join(";").trim();
+          return { tercero, nombre, estadoRaw };
+        })
+        .filter((r) => r.tercero);
+    }
 
-            let encon = null;
+    function ocultarResultados() {
+      document.getElementById("cardNavidad").style.display = "none";
+      document.getElementById("cardPendiente").style.display = "none";
+      document.getElementById("cardNoEncontrado").style.display = "none";
+    }
 
-            for (let i = 0; i < baseDeDatos.length; i++) {
-                const rowKey = Object.keys(baseDeDatos[i])[0];
-                const rowData = baseDeDatos[i][rowKey];
-                const cols = rowData.split(';');
+    function consultarCedula() {
+      const input = document.getElementById("cedulaInput");
+      const cedulaBuscada = input.value.replace(/\D/g, "").trim();
+      ocultarResultados();
 
-                if (cols.length >= 7) {
-                    const cedulaBD = cols[0].replace(/[\t\r\n"]/g, '').trim();
-                    const nombreBD = cols[1].replace(/[\t\r\n"]/g, '').trim();
-                    const placaBD = cols[2].replace(/[\t\r\n"]/g, '').trim();
-                    const ordenBD = cols[3].trim();
-                    const excedentesBD = cols[4].trim();
-                    const abonadoBD = cols[5].trim();
-                    const saldoBD = cols[6].trim();
+      if (!cedulaBuscada) {
+        alert("Por favor, digita un número de cédula.");
+        input.focus();
+        return;
+      }
 
-                    if (placaBD === placaInput && cedulaBD === cedulaInput) {
-                        encon = {
-                            nombre: nombreBD,
-                            placa: placaBD,
-                            orden: ordenBD,
-                            excedentes: excedentesBD,
-                            abonado: abonadoBD,
-                            saldo: saldoBD
-                        };
-                        break;
-                    }
-                }
-            }
+      const registros = parsearAsociados(BASE_ASOCIADOS);
+      const encontrado = registros.find((r) => r.tercero === cedulaBuscada);
 
-            if (encon) {
-                document.getElementById('res-nombre').textContent = encon.nombre;
-                document.getElementById('res-placa').textContent = encon.placa;
-                document.getElementById('res-orden').textContent = encon.orden;
-                document.getElementById('res-excedentes').textContent = encon.excedentes;
-                document.getElementById('res-abonado').textContent = encon.abonado;
+      if (!encontrado) {
+        document.getElementById("cardNoEncontrado").style.display = "block";
+        return;
+      }
 
-                const statusBadge = document.getElementById('status-badge');
-                const badgeTitle = document.getElementById('badge-title');
-                const resSaldo = document.getElementById('res-saldo');
+      const nombre = encontrado.nombre || "Asociado COONARTAX";
+      const estadoUpper = encontrado.estadoRaw.toUpperCase();
+      const tieneDerecho = estadoUpper.includes("REDIME INCENTIVO NAVIDEÑO 2026");
 
-                if (encon.saldo.includes('-')) {
-                    statusBadge.className = 'badge-favor';
-                    badgeTitle.textContent = 'SALDO A FAVOR DEL ASOCIADO';
-                    resSaldo.textContent = encon.saldo.replace('-', '');
-                } else {
-                    statusBadge.className = 'badge-pagar';
-                    badgeTitle.textContent = 'SALDO A PAGAR';
-                    resSaldo.textContent = encon.saldo;
-                }
+      if (tieneDerecho) {
+        document.getElementById("navNombre").textContent = nombre;
+        document.getElementById("navCedula").textContent = `C.C. ${cedulaBuscada}`;
+        document.getElementById("cardNavidad").style.display = "block";
+      } else {
+        document.getElementById("penNombre").textContent = nombre;
+        document.getElementById("penCedula").textContent = `C.C. ${cedulaBuscada}`;
 
-                resultCard.style.display = 'block';
-            } else {
-                errorBox.style.display = 'block';
-            }
-        });
-    </script>
+        const motivoLimpio = encontrado.estadoRaw
+          .replace(/^NO BENEFICIADO POR:\s*/i, "")
+          .split("-")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .join(" • ");
+
+        const motivoBox = document.getElementById("penMotivoBox");
+        if (motivoLimpio) {
+          motivoBox.innerHTML = `<strong>Detalle reportado:</strong> ${motivoLimpio}`;
+          motivoBox.style.display = "block";
+        } else {
+          motivoBox.style.display = "none";
+        }
+
+        document.getElementById("penMensaje").innerHTML =
+          `Actualmente no figuras habilitado para redimir el bono navideño de $100.000 según el Acuerdo No. 003. Recuerda que tienes plazo hasta el <strong>18 de diciembre de 2026</strong> para ponerte al día y comunicarte con Tesorería.`;
+
+        const textoWs = encodeURIComponent(
+          `Hola Tesorería COONARTAX, soy ${nombre} con C.C. ${cedulaBuscada}. Deseo consultar mi estado para ponerme al día con el Bono Navideño 2026 (Acuerdo No. 003).`
+        );
+        document.getElementById("btnWhatsApp").href = `https://wa.me/${WHATSAPP_TESORERIA}?text=${textoWs}`;
+        document.getElementById("cardPendiente").style.display = "block";
+      }
+    }
+
+    document.getElementById("cedulaInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        consultarCedula();
+      }
+    });
+  </script>
 </body>
 </html>
